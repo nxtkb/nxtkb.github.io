@@ -73,8 +73,7 @@ clipping with Astro-optimized images and preserves the original files.
 `KeyboardConfigurator.astro` serves both Sweep and Sweep Pro. Update available
 colors, switches, keycap colors, and preview-photo mappings in
 `src/utils/keyboard-customization.ts`. Sweep Pro hardware starting prices and
-matching purchase links live in `src/utils/sweep-pro-config.mjs`. The single header price follows the selected hardware configuration, including
-the initial selection, on desktop and mobile. Keep appearance
+matching purchase links live in `src/utils/sweep-pro-config.mjs`. The Sweep Pro header and overview show the base keyboard's starting price. The configurator shows the reference price for the selected hardware combination. Keep appearance
 selections separate from hardware pricing; do not imply unverified choices are
 free. These selections are a preview and a copyable checklist, and must be
 confirmed on Taobao. Missing color photos must remain explicitly labeled as
@@ -104,7 +103,7 @@ npm run build
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages using GitHub Actions when changes are pushed to the main branch. The deployment workflow installs Node.js dependencies, runs the Astro build, uploads `dist/`, and deploys via GitHub Pages.
+Pushes to `main` deploy the production site at [nxtkb.com](https://nxtkb.com/) through Cloudflare Pages. GitHub Actions also builds the Astro site and deploys `dist/` to the [GitHub Pages mirror](https://nxtkb.github.io/).
 
 ## Contributing
 

@@ -10,6 +10,10 @@ const isZh = lang === 'zh';
 const pro = model === 'sweep-pro';
 const name = pro ? 'Ferris Sweep Pro' : 'Ferris Sweep';
 const initial = pro ? sweepProConfiguration(true, true)! : { id: 'base', price: 600, url: 'https://item.taobao.com/item.htm?id=818899575086' };
+const basePrice = sweepProConfiguration(false, false)!.price;
+const configurationPriceLabel = pro
+  ? (isZh ? '所选键盘参考价' : 'selected keyboard price')
+  : (isZh ? '键盘起价' : 'keyboard starting price');
 const customGroups = customizationGroups(model, lang);
 const initialColor = customGroups[0].selected;
 const initialKeycaps = customGroups.find((group) => group.key === 'keycaps')?.selected ?? 'white';
@@ -62,9 +66,9 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
         </fieldset>)}
       </form>
       <div class="configurator-checkout">
-        <div class="configurator-total" aria-live="polite" aria-atomic="true"><p>{isZh ? '你的配置' : 'Your configuration'}</p><p class="configurator-total-price"><span data-price>¥{initial.price}</span><span>{isZh ? '键盘起价' : 'keyboard starting price'}</span></p><p class="configurator-price-note">{isZh ? '轴体、配色与支架套餐的实际价格，以商品页为准。' : 'Final prices for switches, colors, and stand bundles are shown on the product listing.'}</p><p class="configurator-module-summary" data-modules hidden={!pro}>{isZh ? '配备电子墨水屏 · 配备 Cirque 触控板' : 'With e-ink display · With Cirque trackpad'}</p></div>
+        <div class="configurator-total" aria-live="polite" aria-atomic="true"><p>{isZh ? '你的配置' : 'Your configuration'}</p><p class="configurator-total-price"><span data-price>¥{initial.price}</span><span>{configurationPriceLabel}</span></p><p class="configurator-price-note">{isZh ? '轴体、配色与支架套餐的实际价格，以商品页为准。' : 'Final prices for switches, colors, and stand bundles are shown on the product listing.'}</p><p class="configurator-module-summary" data-modules hidden={!pro}>{isZh ? '配备电子墨水屏 · 配备 Cirque 触控板' : 'With e-ink display · With Cirque trackpad'}</p></div>
         <dl class="configurator-selection-list">{initialLabels.map((item, index) => <div><dt>{item.title}</dt><dd data-selected={customGroups[index].key}>{item.label}</dd></div>)}</dl>
-        {pro && <dl class="configurator-breakdown"><div><dt>{isZh ? '基础键盘' : 'Base keyboard'}</dt><dd>¥620</dd></div><div><dt>{isZh ? '电子墨水屏' : 'E-ink display'}</dt><dd data-display-price>+ ¥100</dd></div><div><dt>{isZh ? 'Cirque 触控板' : 'Cirque trackpad'}</dt><dd data-trackpad-price>+ ¥130</dd></div></dl>}
+        {pro && <dl class="configurator-breakdown"><div><dt>{isZh ? '基础键盘' : 'Base keyboard'}</dt><dd>¥{basePrice}</dd></div><div><dt>{isZh ? '电子墨水屏' : 'E-ink display'}</dt><dd data-display-price>+ ¥100</dd></div><div><dt>{isZh ? 'Cirque 触控板' : 'Cirque trackpad'}</dt><dd data-trackpad-price>+ ¥130</dd></div></dl>}
         <div class="configurator-copy-row"><button type="button" data-copy disabled>{isZh ? '复制我的配置' : 'Copy my configuration'}</button><span data-copy-status role="status"></span></div>
         <textarea data-copy-fallback hidden readonly aria-label={isZh ? '可手动复制的配置清单' : 'Configuration to copy manually'}></textarea>
         <a class="product-button configurator-buy" data-buy href={initial.url} {...externalLinkAttrs(initial.url)}>{isZh ? '前往淘宝确认并选购' : 'Confirm and buy on Taobao'}<span aria-hidden="true">↗</span></a>
@@ -96,10 +100,12 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
         const trackpad = selection.get('trackpad') === 'true';
         const hardware = pro ? sweepProConfiguration(display, trackpad)! : { id: 'base', price: 600, url: 'https://item.taobao.com/item.htm?id=818899575086' };
         text('[data-price]', `¥${hardware.price}`);
-        const headerPrice = isZh ? `¥${hardware.price} 起` : `From ¥${hardware.price}`;
-        this.closest('.site-shell')?.querySelectorAll<HTMLElement>('[data-header-price]').forEach((price) => {
-          price.textContent = headerPrice;
-        });
+        if (!pro) {
+          const headerPrice = isZh ? `¥${hardware.price} 起` : `From ¥${hardware.price}`;
+          this.closest('.site-shell')?.querySelectorAll<HTMLElement>('[data-header-price]').forEach((price) => {
+            price.textContent = headerPrice;
+          });
+        }
         const modules = pro ? [display ? (isZh ? '配备电子墨水屏' : 'With e-ink display') : (isZh ? '无电子墨水屏' : 'Without e-ink display'), trackpad ? (isZh ? '配备 Cirque 触控板' : 'With Cirque trackpad') : (isZh ? '无触控板' : 'Without trackpad')].join(' · ') : '';
         text('[data-modules]', modules);
         if (pro) {
@@ -135,7 +141,10 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
         const buy = this.querySelector<HTMLAnchorElement>('[data-buy]')!;
         buy.href = hardware.url;
         buy.setAttribute('aria-label', isZh ? `在淘宝确认并选购 ${this.dataset.product}，${[modules, ...labels].filter(Boolean).join('，')}` : `Confirm and buy ${this.dataset.product} on Taobao, ${[modules, ...labels].filter(Boolean).join(', ')}`);
-        configurationText = [this.dataset.product!, ...(modules ? [modules] : []), ...selections, `${isZh ? '键盘参考起价' : 'Keyboard starting price'}: ¥${hardware.price}`, isZh ? '实际价格及可选搭配请确认' : 'Please confirm final pricing and availability'].join('\n');
+        const priceLabel = pro
+          ? (isZh ? '所选键盘参考价' : 'Selected keyboard price')
+          : (isZh ? '键盘参考起价' : 'Keyboard starting price');
+        configurationText = [this.dataset.product!, ...(modules ? [modules] : []), ...selections, `${priceLabel}: ¥${hardware.price}`, isZh ? '实际价格及可选搭配请确认' : 'Please confirm final pricing and availability'].join('\n');
         text('[data-copy-status]', '');
         this.querySelector<HTMLTextAreaElement>('[data-copy-fallback]')!.hidden = true;
       };

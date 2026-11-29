@@ -1,7 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import deskScene from '../assets/sweep-pro-desk.webp';
 import ProductLayout from '../layouts/ProductLayout.astro';
+import ProductImage from './ProductImage.astro';
 import ProductVisual from './ProductVisual.astro';
 import SweepProConfigurator from './SweepProConfigurator.astro';
+import SweepProTrackpad from './SweepProTrackpad.astro';
 import { sweepProConfiguration } from '../utils/sweep-pro-config.mjs';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 interface Props { lang?: 'en' | 'zh' }
@@ -9,15 +13,16 @@ const { lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
 const base = isZh ? '/zh' : '';
 const assets = '/products/ferris-sweep-pro';
-const initialHardwarePrice = sweepProConfiguration(true, true)!.price;
+const startingPrice = sweepProConfiguration(false, false)!.price;
+const startingPriceLabel = isZh ? `¥${startingPrice} 起` : `From ¥${startingPrice}`;
 const t = isZh ? {
   description: 'Ferris Sweep Pro，34 键无线分体键盘。双旋钮、ZMK Studio 实时改键，可选电子墨水屏与 Cirque 触控板。',
-  headline: '少一些按键\n多一些自如',
-  intro: '34 键无线分体设计，让双手找到自己的位置。双旋钮、可选触控板与电子墨水屏，将日常操作收拢到指尖。',
-  price: '¥620 起', buy: '选择你的 Sweep Pro', docs: '使用文档',
+  headline: ['少一些按键，', '多一些自如。'],
+  intro: '34 键无线分体键盘。左右两半各自摆放，搭配触控板，打字、移动光标和滚动都在手边。',
+  buy: '选择配置', explore: '探索触控板',
+  heroAlt: '桌面上的黑色 Ferris Sweep Pro，左半装有电子墨水屏，右半装有圆形触控板',
+  heroNote: '图示含选配的电子墨水屏和 Cirque 触控板',
   facts: [['34 键', '分体式矮轴布局'], ['双旋钮', '旋转与按压控制'], ['蓝牙 + USB-C', '无线或有线连接'], ['4000mAh', '左右合计电池容量']],
-  featureTitle: '输入之外，也很顺手。', featureLead: '光标控制与状态显示，按你的工作习惯选择。',
-  trackpad: ['Cirque 触控板 · 可选', '光标，近在手边。', '40mm 圆形触控板支持移动、点击、双击、右键与边缘滚动。从输入到操作，少一次伸手。'],
   display: ['电子墨水屏 · 可选', '当前状态，一眼明了。', '电量、连接和当前层级，直接在键盘上查看。1.54 英寸低功耗电子墨水屏，在明亮环境下也清晰可读。'],
   keymapTitle: '34 键，\n打开更多可能。',
   keymapCopy: '将字母留在主层，把数字、符号、导航与功能键放入不同层级。熟悉之后，常用输入就在手指附近。',
@@ -37,12 +42,12 @@ const t = isZh ? {
   contactTitle: '选购与使用咨询', contactCopy: '微信：nxtkb888 · Discord：@lilin0522',
 } : {
   description: 'Ferris Sweep Pro: a 34-key wireless split keyboard with dual encoders, ZMK Studio, and optional e-ink display and Cirque trackpad.',
-  headline: 'Fewer keys\nMore possibilities',
-  intro: 'A 34-key wireless split design that gives each hand its own space. Dual encoders, an optional trackpad, and e-ink status keep everyday controls close.',
-  price: 'From ¥620', buy: 'Choose your Sweep Pro', docs: 'Read the docs',
+  headline: ['Fewer keys.', 'More room to work.'],
+  intro: 'A 34-key wireless split keyboard. Position each half where you want it and add a trackpad to keep typing, pointing, and scrolling within reach.',
+  buy: 'Choose your setup', explore: 'Explore the trackpad',
+  heroAlt: 'Black Ferris Sweep Pro halves on a desk, with an e-ink display on the left and a circular trackpad on the right',
+  heroNote: 'Shown with the optional e-ink display and Cirque trackpad',
   facts: [['34 keys', 'Low-profile split layout'], ['Dual encoders', 'Turn and press to control'], ['Bluetooth + USB-C', 'Wireless or wired'], ['4000mAh', 'Combined battery capacity']],
-  featureTitle: 'Go beyond typing.', featureLead: 'Choose pointer control and status display to suit the way you work.',
-  trackpad: ['Cirque trackpad · Optional', 'Keep your cursor close.', 'The 40mm circular trackpad supports movement, clicks, double clicks, right click, and edge scrolling. One less reach between typing and doing.'],
   display: ['E-ink display · Optional', 'Your status, at a glance.', 'Check battery, connection, and the active layer right on your keyboard. The 1.54-inch low-power e-ink display stays readable in bright surroundings.'],
   keymapTitle: '34 keys.\nRoom to do more.',
   keymapCopy: 'Keep letters on the base layer and reach numbers, symbols, navigation, and functions through layers. Once familiar, everyday inputs stay close to your fingers.',
@@ -62,38 +67,50 @@ const t = isZh ? {
 };
 const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Black'], ['57', isZh ? '绿色' : 'Green'], ['58', isZh ? '蓝色' : 'Blue'], ['59', isZh ? '红色' : 'Red'], ['60', isZh ? '橙色' : 'Orange'] ];
 ---
-<ProductLayout title="Ferris Sweep Pro | NXTKB" description={t.description} lang={lang} product={{ name: 'Ferris Sweep Pro', buyHref: '#choose', price: isZh ? `¥${initialHardwarePrice} 起` : `From ¥${initialHardwarePrice}` }}>
-  <section class="product-hero" id="overview">
-    <div class="product-wrap">
-      <h1>{t.headline}</h1>
-      <p class="product-intro">{t.intro}</p>
-      <p class="product-price">{t.price}</p>
-      <div class="product-actions"><a class="product-button" href="#choose">{t.buy}</a><a class="product-link" href={`${base}/docs/setup/ferris-sweep-pro/`}>{t.docs}</a><a class="product-link" href={`${base}/app/`}>Android App</a></div>
+<ProductLayout title="Ferris Sweep Pro | NXTKB" description={t.description} lang={lang} product={{ name: 'Ferris Sweep Pro', buyHref: '#choose', price: startingPriceLabel }}>
+  <section class="sweep-pro-hero" id="overview" aria-labelledby="sweep-pro-title">
+    <div class="product-wrap sweep-pro-hero-inner">
+      <div class="sweep-pro-hero-copy">
+        <p class="sweep-pro-name">Ferris Sweep Pro</p>
+        <h1 id="sweep-pro-title">{t.headline.map((line) => <span>{line}{' '}</span>)}</h1>
+        <p class="sweep-pro-intro">{t.intro}</p>
+        <div class="sweep-pro-hero-actions">
+          <a class="product-button" href="#choose">{t.buy}</a>
+          <span class="sweep-pro-price">{startingPriceLabel}</span>
+        </div>
+        <a class="sweep-pro-explore" href="#details"><span aria-hidden="true">↓</span>{t.explore}</a>
+      </div>
     </div>
-    <div class="product-hero-stage"><div class="product-wrap"><ProductVisual src={`${assets}/56.png`} alt={isZh ? '白色 Ferris Sweep Pro，左侧电子墨水屏、右侧圆形触控板与双旋钮' : 'White Ferris Sweep Pro with left e-ink display, right circular trackpad, and dual encoders'} crop={[0, 390, 2000, 740]} eager /></div></div>
+    <figure class="sweep-pro-hero-art">
+      <Image src={deskScene} alt={t.heroAlt} widths={[640, 960, 1440, 1920, 2560, 2880]}
+        sizes="(max-width: 900px) 100vw, (max-width: 1000px) 73vw, 76vw" format="webp" quality={88} loading="eager" fetchpriority="high" decoding="async" />
+      <figcaption>{t.heroNote}</figcaption>
+    </figure>
   </section>
   <div class="product-wrap product-facts">{t.facts.map(([value, label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>
-  <section class="product-section soft" id="details">
-    <div class="product-wrap">
-      <div class="product-heading"><h2>{t.featureTitle}</h2><p>{t.featureLead}</p></div>
-      <div class="product-feature-grid">
-        <article class="product-feature"><div class="product-feature-copy"><p class="product-kicker">{t.trackpad[0]}</p><h3>{t.trackpad[1]}</h3><p>{t.trackpad[2]}</p></div><ProductVisual src={`${assets}/56.png`} alt={isZh ? '右半键盘上的 Cirque 触控板与旋钮' : 'Cirque trackpad and encoder on the right half'} crop={[930, 450, 960, 660]} /></article>
-        <article class="product-feature"><div class="product-feature-copy"><p class="product-kicker">{t.display[0]}</p><h3>{t.display[1]}</h3><p>{t.display[2]}</p></div><ProductVisual src={`${assets}/56.png`} alt={isZh ? '左半键盘上的电子墨水状态屏与旋钮' : 'E-ink status display and encoder on the left half'} crop={[80, 450, 960, 660]} /></article>
-      </div>
-      <p class="product-note">{isZh ? '图示配备电子墨水屏与触控板，两项模块均可独立选配。' : 'E-ink display and trackpad shown. Both modules are optional and can be selected independently.'}</p>
-    </div>
-  </section>
+  <SweepProTrackpad lang={lang} />
+  <section class="product-section soft"><div class="product-wrap product-story sweep-pro-display">
+    <div><p class="product-kicker">{t.display[0]}</p><h2>{t.display[1]}</h2><p>{t.display[2]}</p></div>
+    <div class="product-detail-photo"><ProductImage src={`${assets}/studio-eink.jpg`} alt={isZh ? '左半键盘上的电子墨水屏显示电量、连接和当前键位层' : 'Left-side e-ink screen showing battery, connection, and active layer'} /></div>
+  </div></section>
   <section class="product-section"><div class="product-wrap product-story">
     <div><p class="product-kicker">{isZh ? '分层输入' : '34 keys. Your flow.'}</p><h2>{t.keymapTitle}</h2><p>{t.keymapCopy}</p><p class="product-note">{t.keymapNote}</p><a class="product-link" href={`${base}/docs/setup/keymap/ferris-sweep-pro-keymap/`}>{t.keymapLink}</a></div>
     <div class="product-keymap"><img src="/keymaps/ferris-sweep-pro/ferris_sweep_pro_keymap_default_layer.svg" alt={isZh ? 'Ferris Sweep Pro 默认字符层键位图' : 'Ferris Sweep Pro default letter layer'} loading="lazy" width="756" height="405" /></div>
   </div></section>
   <section class="product-section soft"><div class="product-wrap product-story">
-    <div class="product-detail-photo"><ProductVisual src={`${assets}/keycaps2.jpeg`} alt={isZh ? '矮轴球帽的外形与表面细节' : 'Low-profile keycap shapes and surface details'} crop={[0, 0, 2378, 1296]} /></div>
-    <div><p class="product-kicker">ZMK Studio</p><h2>{t.studioTitle}</h2><p>{t.studioCopy}</p><a class="product-link" href={`${base}/docs/setup/keymap/how-to-update-keymaps/`}>{t.studioLink}</a></div>
+    <div class="product-detail-photo"><ProductVisual src={`${assets}/studio-keycap-detail.jpg`} alt={isZh ? 'Ferris Sweep Pro 黑色矮轴键帽的正刻、侧刻与表面纹理' : 'Top and side legends and surface texture on the black Ferris Sweep Pro keycaps'} crop={[0, 0, 1440, 1080]} /></div>
+    <div><p class="product-kicker">ZMK Studio</p><h2>{t.studioTitle}</h2><p>{t.studioCopy}</p><div class="product-actions"><a class="product-link" href={`${base}/docs/setup/keymap/how-to-update-keymaps/`}>{t.studioLink}</a><a class="product-link" href={`${base}/app/`}>Android App</a></div></div>
   </div></section>
   <section class="product-section"><div class="product-wrap">
     <div class="product-heading"><h2>{t.colorTitle}</h2><p>{t.colorLead}</p></div>
-    <div class="product-colors">{colors.map(([image, label]) => <figure class="product-color"><ProductVisual src={`${assets}/${image}.png`} alt={`${label} Ferris Sweep Pro`} crop={[0, 390, 2000, 740]} /><figcaption>{label}</figcaption></figure>)}</div>
+    <div class="product-colors">
+      {colors.map(([image, label]) => (
+        <figure class="product-color">
+          <ProductVisual src={`${assets}/${image === '67' ? 'studio-black-case-black-keycaps.jpg' : `${image}.png`}`} alt={`${label} Ferris Sweep Pro`} crop={image === '67' ? [0, 0, 1800, 666] : [0, 390, 2000, 740]} />
+          <figcaption>{label}</figcaption>
+        </figure>
+      ))}
+    </div>
     <p class="product-note">{isZh ? '图示配色供参考，可选组合请查看对应配置的商品页。' : 'Colors shown for reference. See the product listing for available combinations.'}</p>
   </div></section>
   <section class="product-section" id="choose"><div class="product-wrap">
@@ -105,3 +122,100 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
     <div class="product-resources">{t.resources.map(([title, copy, label, href]) => <article class="product-resource"><h3>{title}</h3><p>{copy}</p><a class="product-link" href={href} {...externalLinkAttrs(href)}>{label}</a></article>)}<article class="product-resource"><h3>{t.contactTitle}</h3><p>{t.contactCopy}</p></article></div>
   </div></section>
 </ProductLayout>
+
+<style>
+  .sweep-pro-hero {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    min-height: clamp(34rem, 51vw, 51rem);
+    overflow: hidden;
+    background: #14231c;
+    color: #faf8ef;
+  }
+
+  .sweep-pro-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-items: center;
+    padding-block: clamp(3rem, 6vw, 6.5rem);
+    pointer-events: none;
+  }
+
+  .sweep-pro-hero-copy { width: min(42%, 33rem); pointer-events: auto; }
+  .sweep-pro-name { margin: 0 0 1.35rem; color: #c5dcc5; font-size: .95rem; font-weight: 650; letter-spacing: .065em; }
+
+  .sweep-pro-hero h1 {
+    margin: 0;
+    font-size: clamp(2.55rem, 4.35vw, 4.6rem);
+    font-weight: 640;
+    letter-spacing: -.062em;
+    line-height: 1.08;
+  }
+
+  .sweep-pro-hero h1 span { display: block; }
+  .sweep-pro-intro { max-width: 22.5rem; margin: 1.4rem 0 0; color: #d5ddd2; font-size: clamp(.95rem, 1.35vw, 1.125rem); line-height: 1.75; text-wrap: pretty; }
+  .sweep-pro-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; margin-top: 1.65rem; }
+  .sweep-pro-hero .product-button { background: #daedcb; color: #1c2d20; font-weight: 690; }
+  .sweep-pro-hero .product-button:hover { background: #eff8e9; }
+  .sweep-pro-hero a:focus-visible { outline-color: #daedcb; }
+  .sweep-pro-price { color: #e5ecdf; font-size: .95rem; white-space: nowrap; }
+
+  .sweep-pro-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    width: fit-content;
+    min-height: 2.75rem;
+    margin-top: .8rem;
+    color: #d4e6d2;
+    font-size: .89rem;
+    text-decoration: none;
+  }
+
+  .sweep-pro-explore span { font-size: 1.15rem; }
+  .sweep-pro-explore:hover { color: #fff; text-decoration: underline; text-underline-offset: .3em; }
+
+  .sweep-pro-hero-art { position: absolute; inset: 0 0 0 auto; width: 76%; height: 100%; margin: 0; }
+  .sweep-pro-hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .sweep-pro-hero-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, #14231c, #14231cd4 7%, transparent 27%); content: ''; pointer-events: none; }
+
+  .sweep-pro-hero-art figcaption {
+    position: absolute;
+    right: clamp(1.25rem, 4vw, 4.5rem);
+    bottom: 1.35rem;
+    z-index: 1;
+    border-radius: 4px;
+    padding: .42rem .65rem;
+    background: #14231ce6;
+    color: #edf1e9;
+    font-size: .75rem;
+    line-height: 1.45;
+  }
+
+  .sweep-pro-display { max-width: 1050px; }
+  .sweep-pro-display .product-detail-photo img { display: block; }
+
+  @media (max-width: 1000px) {
+    .sweep-pro-hero-copy { width: 42%; }
+    .sweep-pro-intro { max-width: 19rem; }
+    .sweep-pro-hero-art { width: 73%; }
+    .sweep-pro-hero-art::after { background: linear-gradient(90deg, #14231c, #14231cde 10%, transparent 36%); }
+  }
+
+  @media (max-width: 900px) {
+    .sweep-pro-hero { min-height: 0; }
+    .sweep-pro-hero-inner { padding-block: 2.25rem .1rem; }
+    .sweep-pro-hero-copy { width: 100%; }
+    .sweep-pro-name { margin-bottom: .85rem; }
+    .sweep-pro-hero h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); }
+    .sweep-pro-intro { max-width: 30rem; margin-top: .9rem; }
+    .sweep-pro-hero-actions { margin-top: 1.15rem; }
+    .sweep-pro-explore { margin-top: .25rem; }
+    .sweep-pro-hero-art { position: relative; inset: auto; width: 100%; height: auto; }
+    .sweep-pro-hero-art img { height: auto; }
+    .sweep-pro-hero-art::after { background: linear-gradient(180deg, #14231c, transparent 20%); }
+    .sweep-pro-hero-art figcaption { right: 1.25rem; bottom: .75rem; max-width: calc(100% - 2.5rem); font-size: .67rem; }
+  }
+</style>

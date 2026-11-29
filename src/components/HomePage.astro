@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
+import deskScene from '../assets/sweep-pro-desk.webp';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProductImage from './ProductImage.astro';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
-import blackSweepPro from '../assets/home/sweep-pro-black.jpg';
-import whiteSweepPro from '../assets/home/sweep-pro-white.jpg';
+import { productImage } from '../utils/product-images';
+import { sweepProConfiguration } from '../utils/sweep-pro-config.mjs';
 
 interface Props {
   lang?: 'en' | 'zh';
@@ -16,94 +17,155 @@ const t = isZh
   ? {
       title: 'NXTKB | 人体工学分体键盘',
       description: '高颜值、可定制、面向真实工作流的分体键盘。',
-      eyebrow: '人体工学分体键盘',
-      h1: '把键盘变成桌面上\n最顺手的工具。',
-      lead:
-        'NXTKB 面向长期写代码、创作和高频输入的人，提供超薄分体结构、ZMK 固件、触控板、电子墨水屏和可实时调整的键位体验。',
-      buy: '查看 Ferris Sweep Pro',
-      app: '了解 NXTKB App',
+      h1: ['为双手设计的', '分体键盘'],
+      lead: '左右两半独立摆放，34 键紧凑布局，键位随时可调。',
+      buy: '查看 Sweep Pro',
+      compare: '比较两款键盘',
+      heroAlt: '黑色 Ferris Sweep Pro 的左右两半摆在桌垫上，旁边放着笔记本和笔',
+      heroNote: '图示为选配墨水屏和触控板的 Ferris Sweep Pro',
+      compareTitle: 'Sweep 还是 Sweep Pro？',
+      compareLead: '两款均为 34 键无线分体键盘，支持 ZMK Studio 实时改键。',
+      supportTitle: '上手与支持',
       featuresTitle: '为高频输入重新设计',
       featuresLead: '不是把传统键盘一分为二，而是从手指路径、桌面空间和固件可控性重新组织输入体验。',
-      productsTitle: '产品',
-      productsLead: '先聚焦最成熟的 Ferris Sweep Pro，再逐步扩展配件和后续形态。',
+      accessoriesTitle: '配件',
       docsTitle: '上手不靠猜',
       docsLead: '连接、刷固件、改键、理解默认层级，都应该能在几分钟内找到答案。',
       toolsTitle: '键盘管理与测试',
-      trust: [
-        ['中文支持', '微信和文档都面向国内用户'],
-        ['手机改键', '通过蓝牙调整日常键位，无需重新刷机'],
-        ['开源固件', '配置和键位可追溯、可扩展'],
-        ['真实产品图', '先看清楚再决定是否购买'],
-      ],
     }
   : {
       title: 'NXTKB | Ergonomic Split Keyboards',
       description: 'Beautiful, customizable split keyboards built for real workflows.',
-      eyebrow: 'Ergonomic split keyboards',
-      h1: 'A keyboard that earns its place on your desk.',
-      lead:
-        'NXTKB builds low-profile split keyboards for people who code, write, and customize their tools. Get ZMK firmware, a Cirque trackpad, an e-ink display, and a layout designed for daily work.',
-      buy: 'View Ferris Sweep Pro',
-      app: 'Explore the NXTKB App',
+      h1: ['Split keyboards', 'for daily work'],
+      lead: 'Place each half where it feels comfortable and make the compact 34-key layout your own.',
+      buy: 'Explore Sweep Pro',
+      compare: 'Compare both keyboards',
+      heroAlt: 'Both halves of a black Ferris Sweep Pro on a desk mat, beside a notebook and pen',
+      heroNote: 'Ferris Sweep Pro with the optional e-ink display and trackpad',
+      compareTitle: 'Sweep or Sweep Pro?',
+      compareLead: 'Both are wireless 34-key split keyboards with live remapping in ZMK Studio.',
+      supportTitle: 'Getting started and support',
       featuresTitle: 'Designed around high-frequency input',
       featuresLead:
         'This is not a conventional keyboard cut in half. It is a compact control surface shaped around finger travel, desk space, and firmware-level control.',
-      productsTitle: 'Products',
-      productsLead: 'Start with the fully featured Ferris Sweep Pro, then expand with accessories and upcoming devices.',
+      accessoriesTitle: 'Accessories',
       docsTitle: 'Useful docs, not a maze',
       docsLead: 'Pairing, flashing firmware, editing keymaps, and understanding layers should be findable in minutes.',
       toolsTitle: 'Manage and test your keyboard',
-      trust: [
-        ['Online support', 'Docs and direct contact are easy to find'],
-        ['Mobile keymap editing', 'Edit everyday keymaps over Bluetooth without reflashing'],
-        ['Open firmware', 'Config and keymaps stay inspectable'],
-        ['Real product media', 'See the hardware before you decide'],
-      ],
     };
 
 const base = isZh ? '/zh' : '';
 const appHref = `${base}/app/`;
 const studioHref = 'https://zmk.studio/';
-const heroImage = isZh ? whiteSweepPro : blackSweepPro;
+const testerHref = 'https://input-test.nxtkb.com/';
+const sweepProHref = `${base}/products/ferris-sweep-pro/`;
+const supportLinks = [
+  {
+    href: `${appHref}#download`,
+    title: isZh ? 'App 下载' : 'App download',
+    description: isZh ? 'Android 安装包与安装步骤' : 'Android APK and installation steps.',
+  },
+  {
+    href: `${base}/docs/setup/connect/`,
+    title: isZh ? '首次连接' : 'First connection',
+    description: isZh ? 'USB 连接和蓝牙配对' : 'USB setup and Bluetooth pairing.',
+  },
+  {
+    href: `${base}/docs/setup/keymap/`,
+    title: isZh ? '键位指南' : 'Keymap guide',
+    description: isZh ? '默认键位、层级和改键' : 'Default layouts, layers, and remapping.',
+  },
+  {
+    href: testerHref,
+    title: isZh ? '键鼠测试' : 'Input tester',
+    description: isZh ? '在浏览器测试按键、鼠标和滚轮' : 'Test keys, mouse buttons, and scrolling.',
+  },
+];
+const keyboards = [
+  {
+    name: 'Ferris Sweep',
+    href: `${base}/products/ferris-sweep/`,
+    image: productImage('/products/ferris-sweep/studio-red.jpg'),
+    alt: isZh ? '红色 Ferris Sweep，两半采用 34 键分体布局' : 'Red Ferris Sweep with both halves of its 34-key layout',
+    price: 600,
+    description: isZh ? '专注打字的简洁款，支持矮轴热插拔。' : 'A simple layout for typing, with hot-swappable low-profile switches.',
+    action: isZh ? '查看 Sweep' : 'Explore Sweep',
+  },
+  {
+    name: 'Ferris Sweep Pro',
+    href: sweepProHref,
+    image: productImage('/products/ferris-sweep-pro/studio-black-case-black-keycaps.jpg'),
+    alt: isZh ? '黑色 Ferris Sweep Pro，配有双旋钮和选配的墨水屏、触控板' : 'Black Ferris Sweep Pro with dual encoders and the optional e-ink display and trackpad',
+    price: sweepProConfiguration(false, false)!.price,
+    description: isZh ? '配有双旋钮，Cirque 触控板和电子墨水屏可独立选配。' : 'Two rotary encoders, with an optional Cirque trackpad and e-ink display you can add separately.',
+    action: t.buy,
+  },
+];
 ---
 
 <SiteLayout title={t.title} description={t.description} lang={lang}>
-  <section class="home-hero">
+  <section class="home-hero" aria-labelledby="home-title">
     <div class="wrap home-hero-grid">
       <div class="home-hero-copy">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1>{t.h1}</h1>
+        <h1 id="home-title">{t.h1.map((line) => <span>{line}{' '}</span>)}</h1>
         <p class="home-hero-lead">{t.lead}</p>
         <div class="actions">
-          <a class="button primary" href={`${base}/products/ferris-sweep-pro/`}>{t.buy}</a>
-          <a class="button secondary" href={appHref}>{t.app}</a>
+          <a class="button primary" href={sweepProHref}>{t.buy}</a>
+          <a class="home-compare-link" href="#compare">{t.compare}<span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <figure class="home-hero-figure">
-        <Image
-          src={heroImage}
-          alt={isZh ? '白键帽 Ferris Sweep Pro，左侧配墨水屏，右侧配圆形触控板' : 'Black-keycap Ferris Sweep Pro with an e-ink display on the left and a round trackpad on the right'}
-          widths={[400, 720, 1080, 1440]}
-          sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1212px) 56vw, 680px"
-          format="webp"
-          quality={85}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-        />
-        <figcaption>{isZh ? '图示配有可选的墨水屏和触控板' : 'Shown with the optional e-ink display and trackpad'}</figcaption>
+        <Image src={deskScene} alt={t.heroAlt} widths={[640, 960, 1440, 1920, 2560]}
+          sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1212px) 60vw, 720px"
+          format="webp" quality={88} loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption>{t.heroNote}</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="trust-strip" aria-label={isZh ? '购买信任信息' : 'Purchase confidence'}>
-    <div class="wrap trust-grid">
-      {t.trust.map(([label, copy]) => (
-        <div class="trust-item">
-          <strong>{label}</strong>
-          <span>{copy}</span>
-        </div>
-      ))}
+  <section class="home-compare" id="compare" aria-labelledby="home-compare-title">
+    <div class="wrap">
+      <div class="section-title">
+        <h2 id="home-compare-title">{t.compareTitle}</h2>
+        <p>{t.compareLead}</p>
+      </div>
+      <div class="home-models">
+        {keyboards.map((keyboard) => (
+          <article class="home-model">
+            <Image src={keyboard.image} alt={keyboard.alt} class="home-model-image"
+              widths={[400, 640, 960, 1200]} sizes="(max-width: 1212px) 46vw, 576px"
+              format="webp" quality={89} loading="lazy" decoding="async" />
+            <div class="home-model-copy">
+              <h3>{keyboard.name}</h3>
+              <p class="home-model-price">{isZh ? `¥${keyboard.price} 起` : `From ¥${keyboard.price}`}</p>
+              <p class="home-model-description">{keyboard.description}</p>
+              <a href={keyboard.href}>{keyboard.action}<span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="home-support" id="support" aria-labelledby="home-support-title">
+    <div class="wrap">
+      <div class="section-title"><h2 id="home-support-title">{t.supportTitle}</h2></div>
+      <ul class="home-support-grid" role="list">
+        {supportLinks.map(({ href, title, description }) => {
+          const attrs = externalLinkAttrs(href);
+          const opensInNewTab = attrs.target === '_blank';
+          return (
+            <li>
+              <a href={href} {...attrs}>
+                <span class="home-support-link-title">{title}</span>
+                <span class="home-support-link-arrow" aria-hidden="true">{opensInNewTab ? '↗' : '→'}</span>
+                <span class="home-support-link-description">{description}</span>
+                {opensInNewTab && <span class="home-support-new-tab">{isZh ? '在新标签页打开' : 'Opens in a new tab'}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   </section>
 
@@ -136,24 +198,9 @@ const heroImage = isZh ? whiteSweepPro : blackSweepPro;
   <section class="section alt">
     <div class="wrap">
       <div class="section-title">
-        <h2>{t.productsTitle}</h2>
-        <p>{t.productsLead}</p>
+        <h2>{t.accessoriesTitle}</h2>
       </div>
-      <div class="product-grid">
-        <a class="product-card" href={`${base}/products/ferris-sweep-pro/`}>
-          <ProductImage src="/products/ferris-sweep-pro/poster.png" alt="Ferris Sweep Pro" variant="card" />
-          <div class="body">
-            <h3>Ferris Sweep Pro</h3>
-            <p>{isZh ? '触控板、电子墨水屏、双旋钮、4000mAh 电池，可选磁吸支架套餐。' : 'Trackpad, e-ink display, dual encoders, a 4000mAh battery, and an optional magnetic-stand kit.'}</p>
-          </div>
-        </a>
-        <a class="product-card" href={`${base}/products/ferris-sweep/`}>
-          <ProductImage src="/products/ferris-sweep/studio-card.jpg" alt="Ferris Sweep" variant="card" />
-          <div class="body">
-            <h3>Ferris Sweep</h3>
-            <p>{isZh ? '34 键矮轴无线分体键盘，支持热插拔与实时改键。' : '34-key low-profile wireless split keyboard with hot-swap switches and live keymap editing.'}</p>
-          </div>
-        </a>
+      <div class="product-grid home-accessories">
         <a class="product-card" href={`${base}/products/magnetic-stand/`}>
           <ProductImage src="/products/magnetic-stand/stand-1.png" alt={isZh ? '分体键盘磁吸支架' : 'Magnetic stand for split keyboards'} variant="card" />
           <div class="body">
@@ -198,7 +245,7 @@ const heroImage = isZh ? whiteSweepPro : blackSweepPro;
           <p>{isZh ? '在手机上改键、查看硬件状态、预览墨水屏主题和更新兼容固件。' : 'Edit keymaps, check connected hardware, preview e-ink themes, and update compatible firmware from your phone.'}</p>
           <span>{isZh ? '查看介绍与下载' : 'Explore and download'}</span>
         </a>
-        <a class="info-card link-card" href="https://input-test.nxtkb.com" {...externalLinkAttrs('https://input-test.nxtkb.com')}>
+        <a class="info-card link-card" href={testerHref} {...externalLinkAttrs(testerHref)}>
           <h3>NXTKB Input Tester</h3>
           <p>{isZh ? '网页中直接测试键盘、鼠标键、滚轮和触控板相关输入。' : 'Test keyboard, mouse button, wheel, and trackpad-related input directly in the browser.'}</p>
         </a>
@@ -212,55 +259,6 @@ const heroImage = isZh ? whiteSweepPro : blackSweepPro;
 </SiteLayout>
 
 <style>
-  .home-hero {
-    color: #fffdf8;
-    background: radial-gradient(ellipse at 83% 45%, #28433c, #151e1c 70%);
-  }
-
-  .home-hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-    align-items: center;
-    gap: clamp(1.6rem, 4vw, 3.5rem);
-    padding-block: clamp(2.75rem, 6vw, 5.5rem);
-  }
-
-  .home-hero-copy h1 {
-    margin: 0;
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-
-  .home-hero-copy h1:lang(zh) {
-    font-size: clamp(1.9rem, 4vw, 3.45rem);
-    white-space: pre-line;
-    text-wrap: wrap;
-  }
-
-  .home-hero-lead {
-    margin: 1.2rem 0 0;
-    color: #dce4de;
-    font-size: 1.08rem;
-    line-height: 1.65;
-  }
-
-  .home-hero-copy .actions { gap: .65rem; }
-  .home-hero-copy .button { padding-inline: 1.05rem; }
-
-  .home-hero-figure { margin: 0; }
-  .home-hero-figure img { width: 100%; height: auto; border-radius: clamp(.75rem, 1.6vw, 1.35rem); }
-  .home-hero-figure figcaption { margin-top: .65rem; color: #cbd7d0; font-size: .82rem; }
-
-  @media (max-width: 760px) {
-    .home-hero-grid { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem; }
-    .home-hero-copy h1 { font-size: clamp(2rem, 8vw, 2.8rem); text-wrap: pretty; }
-    .home-hero-copy h1:lang(zh) { font-size: clamp(1.95rem, 8vw, 2.6rem); }
-    .home-hero-lead { margin-top: .9rem; font-size: 1rem; line-height: 1.55; }
-    .home-hero-copy .actions { gap: .5rem; margin-top: 1.1rem; }
-    .home-hero-copy .button { min-height: 2.75rem; padding-inline: .8rem; font-size: .85rem; }
-  }
-
   .home-tools-grid > a { min-height: 0; }
   .home-tools-grid .home-app-card { border-color: var(--teal); }
   .home-app-card span { display: inline-block; margin-top: .75rem; color: var(--teal); font-weight: 700; text-decoration: underline; }
@@ -268,5 +266,205 @@ const heroImage = isZh ? whiteSweepPro : blackSweepPro;
 
   @media (min-width: 861px) {
     .home-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  .home-hero {
+    background: radial-gradient(ellipse at 87% 27%, #34443a, #182720 61%, #132018);
+    color: #faf8ef;
+  }
+
+  .home-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: center;
+    gap: clamp(1.75rem, 4vw, 4rem);
+    padding-block: clamp(2.75rem, 4.75vw, 4.75rem);
+  }
+
+  .home-hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 4.35vw, 4.5rem);
+    font-weight: 680;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+  }
+
+  .home-hero-copy h1 span { display: block; }
+
+  .home-hero-lead {
+    max-width: 26rem;
+    margin: 1.2rem 0 0;
+    color: #d5ded2;
+    font-size: clamp(1rem, 1.3vw, 1.1rem);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .home-hero .actions { align-items: center; gap: .5rem 1.2rem; margin-top: 1.65rem; }
+  .home-hero .button.primary { background: #daedcb; color: #1c2d20; font-weight: 700; }
+  .home-hero .button.primary:hover { background: #eff8e9; }
+  .home-hero a:focus-visible { outline: 2px solid #daedcb; outline-offset: 4px; }
+
+  .home-compare-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 2.75rem;
+    color: #d4e6d2;
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .home-compare-link:hover { text-decoration: underline; text-underline-offset: .3em; }
+
+  .home-hero-figure { margin: 0; }
+  .home-hero-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(.65rem, 1.3vw, 1.15rem);
+    box-shadow: 0 1.25rem 3.5rem #0b150e55;
+  }
+
+  .home-hero-figure figcaption {
+    margin-top: .65rem;
+    color: #cbd7ca;
+    font-size: .8rem;
+    line-height: 1.5;
+  }
+
+  .home-compare {
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+    scroll-margin-top: 4rem;
+    background: #f5f4ee;
+  }
+
+  .home-compare .section-title { margin-bottom: clamp(1.2rem, 3vw, 2.25rem); }
+
+  .home-compare h2 {
+    color: #1e3028;
+    font-size: clamp(1.85rem, 3.75vw, 3.4rem);
+    font-weight: 680;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+
+  .home-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.65rem, 2.2vw, 1.55rem); }
+
+  .home-model {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #d7ddd2;
+    border-radius: clamp(.65rem, 1.7vw, 1.15rem);
+    background: #fffefa;
+  }
+
+  .home-model-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 100 / 37;
+    object-fit: cover;
+  }
+
+  .home-model-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(.75rem, 2.4vw, 1.9rem);
+  }
+
+  .home-model h3 { margin: 0; font-size: clamp(1rem, 2.65vw, 2rem); font-weight: 690; line-height: 1.25; letter-spacing: -.035em; }
+  .home-model-price { margin: .5rem 0 0; color: #314c3d; font-size: .95rem; font-weight: 680; }
+  .home-model-description { margin: .7rem 0 1rem; color: #48524a; line-height: 1.6; }
+
+  .home-model a {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-height: 2.75rem;
+    margin-top: auto;
+    color: #275443;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .home-model a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .home-model a:focus-visible { outline: 2px solid #275443; outline-offset: 3px; }
+
+  .home-support {
+    padding-block: clamp(2.25rem, 4.5vw, 4.5rem);
+    scroll-margin-top: 4rem;
+    background: #eaf0e8;
+  }
+
+  .home-support .section-title { margin-bottom: clamp(1.05rem, 2.5vw, 1.65rem); }
+  .home-support h2 {
+    color: #1e3028;
+    font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+    font-weight: 680;
+    letter-spacing: -.035em;
+  }
+
+  .home-support-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.65rem, 1.4vw, 1rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-support-grid a {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: .4rem .5rem;
+    height: 100%;
+    min-height: 6.1rem;
+    padding: clamp(.75rem, 1.8vw, 1.25rem);
+    border: 1px solid #cdd9cb;
+    border-radius: .8rem;
+    background: #fbfdf9;
+    color: #20372b;
+    text-decoration: none;
+  }
+
+  .home-support-grid a:hover { border-color: #68917c; background: #fff; }
+  .home-support-grid a:focus-visible { outline: 2px solid #275443; outline-offset: 3px; }
+  .home-support-link-title { font-weight: 700; line-height: 1.35; }
+  .home-support-link-arrow { color: #35624d; line-height: 1.35; }
+  .home-support-link-description { grid-column: 1 / -1; color: #46594c; font-size: .875rem; line-height: 1.5; }
+  .home-support-new-tab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (min-width: 861px) {
+    .home-accessories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 860px) {
+    .home-support-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 760px) {
+    .home-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+      padding-block: 2rem 1.35rem;
+    }
+
+    .home-hero-copy h1 { font-size: clamp(2.1rem, 8vw, 3.55rem); }
+    .home-hero-lead { margin-top: .85rem; }
+    .home-hero .actions { margin-top: 1rem; gap: .3rem .85rem; }
+    .home-hero .button { min-height: 2.75rem; padding-inline: .9rem; font-size: .88rem; }
+    .home-compare-link { font-size: .835rem; }
+    .home-hero-figure figcaption { margin-top: .5rem; font-size: .72rem; }
+    .home-compare .section-title p { margin-top: .65rem; font-size: .95rem; }
+    .home-model-description, .home-model-price { font-size: .85rem; }
+    .home-model a { font-size: .82rem; }
   }
 </style>

@@ -352,39 +352,6 @@ img {
   background: var(--coal);
 }
 
-.trust-strip {
-  border-bottom: 1px solid rgba(20, 17, 15, 0.1);
-  background: #fff8ea;
-}
-
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: rgba(20, 17, 15, 0.1);
-}
-
-.trust-item {
-  min-height: 6.2rem;
-  padding: 1.1rem;
-  background: #fff8ea;
-}
-
-.trust-item strong,
-.trust-item span {
-  display: block;
-}
-
-.trust-item strong {
-  font-size: 1rem;
-}
-
-.trust-item span {
-  margin-top: 0.4rem;
-  color: var(--muted);
-  line-height: 1.45;
-}
-
 .wrap {
   width: min(1180px, calc(100% - 2rem));
   margin: 0 auto;
@@ -1056,7 +1023,6 @@ img {
   .feature-grid,
   .product-grid,
   .info-grid,
-  .trust-grid,
   .comparison-grid,
   .check-grid,
   .decision-grid,
