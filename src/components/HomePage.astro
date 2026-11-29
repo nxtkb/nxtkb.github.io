@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProductImage from './ProductImage.astro';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
+import blackSweepPro from '../assets/home/sweep-pro-black.jpg';
+import whiteSweepPro from '../assets/home/sweep-pro-white.jpg';
 
 interface Props {
   lang?: 'en' | 'zh';
@@ -14,7 +17,7 @@ const t = isZh
       title: 'NXTKB | 人体工学分体键盘',
       description: '高颜值、可定制、面向真实工作流的分体键盘。',
       eyebrow: '人体工学分体键盘',
-      h1: '把键盘变成桌面上最顺手的工具。',
+      h1: '把键盘变成桌面上\n最顺手的工具。',
       lead:
         'NXTKB 面向长期写代码、创作和高频输入的人，提供超薄分体结构、ZMK 固件、触控板、电子墨水屏和可实时调整的键位体验。',
       buy: '查看 Ferris Sweep Pro',
@@ -61,19 +64,35 @@ const t = isZh
 const base = isZh ? '/zh' : '';
 const appHref = `${base}/app/`;
 const studioHref = 'https://zmk.studio/';
+const heroImage = isZh ? whiteSweepPro : blackSweepPro;
 ---
 
 <SiteLayout title={t.title} description={t.description} lang={lang}>
-  <section class="hero">
-    <ProductImage src="/products/ferris-sweep-pro/background-poster.png" alt="" variant="hero" />
-    <div class="hero-content">
-      <p class="eyebrow">{t.eyebrow}</p>
-      <h1>{t.h1}</h1>
-      <p>{t.lead}</p>
-      <div class="actions">
-        <a class="button primary" href={`${base}/products/ferris-sweep-pro/`}>{t.buy}</a>
-        <a class="button secondary" href={appHref}>{t.app}</a>
+  <section class="home-hero">
+    <div class="wrap home-hero-grid">
+      <div class="home-hero-copy">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1>{t.h1}</h1>
+        <p class="home-hero-lead">{t.lead}</p>
+        <div class="actions">
+          <a class="button primary" href={`${base}/products/ferris-sweep-pro/`}>{t.buy}</a>
+          <a class="button secondary" href={appHref}>{t.app}</a>
+        </div>
       </div>
+      <figure class="home-hero-figure">
+        <Image
+          src={heroImage}
+          alt={isZh ? '白键帽 Ferris Sweep Pro，左侧配墨水屏，右侧配圆形触控板' : 'Black-keycap Ferris Sweep Pro with an e-ink display on the left and a round trackpad on the right'}
+          widths={[400, 720, 1080, 1440]}
+          sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1212px) 56vw, 680px"
+          format="webp"
+          quality={85}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <figcaption>{isZh ? '图示配有可选的墨水屏和触控板' : 'Shown with the optional e-ink display and trackpad'}</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -193,6 +212,55 @@ const studioHref = 'https://zmk.studio/';
 </SiteLayout>
 
 <style>
+  .home-hero {
+    color: #fffdf8;
+    background: radial-gradient(ellipse at 83% 45%, #28433c, #151e1c 70%);
+  }
+
+  .home-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(1.6rem, 4vw, 3.5rem);
+    padding-block: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .home-hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .home-hero-copy h1:lang(zh) {
+    font-size: clamp(1.9rem, 4vw, 3.45rem);
+    white-space: pre-line;
+    text-wrap: wrap;
+  }
+
+  .home-hero-lead {
+    margin: 1.2rem 0 0;
+    color: #dce4de;
+    font-size: 1.08rem;
+    line-height: 1.65;
+  }
+
+  .home-hero-copy .actions { gap: .65rem; }
+  .home-hero-copy .button { padding-inline: 1.05rem; }
+
+  .home-hero-figure { margin: 0; }
+  .home-hero-figure img { width: 100%; height: auto; border-radius: clamp(.75rem, 1.6vw, 1.35rem); }
+  .home-hero-figure figcaption { margin-top: .65rem; color: #cbd7d0; font-size: .82rem; }
+
+  @media (max-width: 760px) {
+    .home-hero-grid { grid-template-columns: 1fr; gap: 1.4rem; padding-block: 2rem; }
+    .home-hero-copy h1 { font-size: clamp(2rem, 8vw, 2.8rem); text-wrap: pretty; }
+    .home-hero-copy h1:lang(zh) { font-size: clamp(1.95rem, 8vw, 2.6rem); }
+    .home-hero-lead { margin-top: .9rem; font-size: 1rem; line-height: 1.55; }
+    .home-hero-copy .actions { gap: .5rem; margin-top: 1.1rem; }
+    .home-hero-copy .button { min-height: 2.75rem; padding-inline: .8rem; font-size: .85rem; }
+  }
+
   .home-tools-grid > a { min-height: 0; }
   .home-tools-grid .home-app-card { border-color: var(--teal); }
   .home-app-card span { display: inline-block; margin-top: .75rem; color: var(--teal); font-weight: 700; text-decoration: underline; }
