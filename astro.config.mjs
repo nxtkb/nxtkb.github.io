@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
+import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { rehypeExternalLinks } from './src/utils/external-links.mjs';
 
@@ -8,9 +9,10 @@ const sitePreferences = readFileSync(new URL('./public/scripts/site-preferences.
 
 export default defineConfig({
   site,
+  compressHTML: true,
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   markdown: {
-    rehypePlugins: [[rehypeExternalLinks, { site }]],
+    processor: unified({ rehypePlugins: [[rehypeExternalLinks, { site }]] }),
   },
   integrations: [
     starlight({
