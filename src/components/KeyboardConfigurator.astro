@@ -194,11 +194,27 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
     .configurator-option-content { padding: 1rem; }
   }
   @media (max-width: 760px) {
-    .configurator-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .configurator-preview { position: static; }
+    keyboard-configurator { --mobile-preview-width: min(20rem, 46svh); }
+    .configurator-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .configurator-preview {
+      top: calc(var(--site-nav-height) + 1px);
+      z-index: 2;
+      background: #fff;
+      padding-block: .5rem;
+      border-bottom: 1px solid #e8e8e9;
+    }
     .configurator-preview-inner { padding-top: 0; }
-    .configurator-art { padding-block: 1rem; }
+    .configurator-art {
+      width: min(100%, var(--mobile-preview-width));
+      margin-inline: auto;
+      padding: 0;
+      border-radius: 14px;
+    }
+    .configurator-image-note { margin: .35rem 0 0; font-size: .7rem; line-height: 1.4; }
     .configurator-preview .product-kicker, .configurator-common, .configurator-preview-summary { display: none; }
+    .configurator-controls :is(input, button, a, textarea) {
+      scroll-margin-top: calc(var(--site-nav-height) + var(--mobile-preview-width) / 2 + 3.5rem);
+    }
     .configurator-controls h2 { white-space: normal; }
     .configurator-controls .product-heading { margin-bottom: 2rem; }
     .configurator-option-content { min-height: 5.5rem; padding: 1.1rem; }

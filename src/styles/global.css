@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  --site-nav-height: 4rem;
   --ink: #14110f;
   --muted: #665f58;
   --line: #ded7cf;
@@ -62,7 +63,7 @@ img {
   justify-content: space-between;
   gap: 1.5rem;
   width: min(1180px, calc(100% - 2rem));
-  height: 4rem;
+  height: var(--site-nav-height);
   margin: 0 auto;
 }
 
@@ -993,8 +994,7 @@ img {
 
 @media (max-width: 860px) {
   .nav {
-    min-height: 4rem;
-    height: 4rem;
+    min-height: var(--site-nav-height);
     gap: 1rem;
   }
 
