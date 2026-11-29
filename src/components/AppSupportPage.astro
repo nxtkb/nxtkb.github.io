@@ -3,61 +3,123 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 
 interface Props { lang?: 'en' | 'zh' }
+type AppPlatform = { name: string } & ({
+  status: 'available';
+  requirements: string;
+  channels: { label: string; href: string }[];
+  installation: string[];
+} | { status: 'unavailable' });
+
 const { lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
 const base = isZh ? '/zh' : '';
-const downloads = 'https://github.com/nxtkb/nxtkb-app-releases/releases';
+const platforms: AppPlatform[] = [
+  {
+    name: 'Android',
+    status: 'available',
+    requirements: isZh ? 'Android 8.0 或更新版本。无需账号。' : 'Android 8.0 or later. No account required.',
+    channels: [{
+      label: isZh ? '从 GitHub 下载 APK' : 'Get the APK on GitHub',
+      href: 'https://github.com/nxtkb/nxtkb-app-releases/releases/latest',
+    }],
+    installation: isZh ? [
+      '在 GitHub 最新稳定版的 Assets（附件）中下载 .apk 文件。同页的 SHA256SUMS.txt 可用于校验文件。',
+      '在手机上打开 APK。如果系统提示，请允许当前浏览器或文件管理器安装应用。',
+      '后续可用同签名的正式 APK 覆盖更新。若从试用版切换，请先保留所需的主题和备份。',
+    ] : [
+      'Download the .apk file under Assets on GitHub’s latest stable release. Use SHA256SUMS.txt on the same page to verify it.',
+      'Open the APK on your phone. If Android prompts you, allow installation from the browser or file manager you used.',
+      'Install future official APKs over your existing installation. If you are moving from a test build, keep any themes and backups you need first.',
+    ],
+  },
+  { name: isZh ? 'iPhone 和 iPad' : 'iPhone and iPad', status: 'unavailable' },
+];
+const availablePlatforms = platforms.filter(platform => platform.status === 'available');
+const unavailablePlatforms = platforms.filter(platform => platform.status === 'unavailable');
+const separator = isZh ? '、' : ', ';
+const availableNames = availablePlatforms.map(({ name }) => name).join(separator);
+const unavailableNames = unavailablePlatforms.map(({ name }) => name).join(separator);
 const features = isZh ? [
-  ['键位和旋钮', '通过蓝牙读取、编辑和保存键位。支持 NXTKB 旋钮扩展的固件还可按层设置旋转动作。'],
+  ['键位与旋钮', '通过蓝牙读取、编辑和保存键位。支持 NXTKB 旋钮扩展的固件还可按层设置旋转动作。'],
   ['墨水屏主题', '在带屏的 Sweep Pro 上预览和编辑布局，添加文字或图形。应用前由键盘渲染并检查布局。'],
   ['固件升级', '查看对应型号的官方版本，或选择本地 UF2 文件。支持兼容蓝牙 DFU 的键盘可在 App 内刷写。'],
-  ['离线使用', '浏览内置键位和本机快照，或使用内置练习内容练习打字。'],
+  ['离线键位与打字练习', '离线浏览内置键位和本机快照，用键盘的实际布局练习打字。'],
 ] : [
   ['Keymaps and encoders', 'Read, edit, and save key bindings over Bluetooth. Firmware with the NXTKB encoder extension also supports per-layer rotation bindings.'],
   ['E-ink themes', 'Preview and edit layouts with text and graphics on a display-equipped Sweep Pro. The keyboard renders and checks the layout before you apply it.'],
   ['Firmware updates', 'Find official releases for your model or choose a local UF2 file. Keyboards with compatible Bluetooth DFU can install updates in the app.'],
-  ['Offline use', 'Browse factory layouts and snapshots stored on the phone, or use built-in typing practice.'],
+  ['Offline layouts and practice', 'Browse factory layouts and saved snapshots offline. Practice typing with your keyboard’s physical layout.'],
 ];
 const devices = [
   { name: 'Ferris Sweep', guide: 'ferris-sweep', features: isZh ? '改键、离线布局和固件升级' : 'Keymap editing, offline layouts, and firmware updates' },
   { name: 'Ferris Sweep Pro', guide: 'ferris-sweep-pro', features: isZh ? '额外支持旋钮改键、硬件状态和带屏版本的主题编辑' : 'Also supports encoder editing, hardware status, and themes on display models' },
 ];
 ---
-<SiteLayout title={isZh ? 'NXTKB Android App · 键盘管理' : 'NXTKB Android App · Keyboard Manager'}
-  description={isZh ? '通过蓝牙管理键位、墨水屏主题和兼容固件。' : 'Manage keymaps, e-ink themes, and compatible firmware over Bluetooth.'} lang={lang}>
+<SiteLayout title={isZh ? 'NXTKB App · 键盘管理与下载' : 'NXTKB App · Keyboard Manager and Downloads'}
+  description={isZh ? '通过蓝牙管理键位、墨水屏主题和兼容固件。查看支持的键盘和官方下载。' : 'Manage keymaps, e-ink themes, and compatible firmware over Bluetooth. Find supported keyboards and official app downloads.'} lang={lang}>
   <article class="app-page wrap">
     <header class="app-hero">
       <div>
-        <h1>{isZh ? 'NXTKB 键盘管理 App' : 'NXTKB Keyboard Manager'}</h1>
-        <p class="lead">{isZh ? '在 Android 手机上改键、预览墨水屏主题和查找固件。' : 'Edit keymaps, preview e-ink themes, and find firmware on your Android phone.'}</p>
-        <nav class="actions" aria-label={isZh ? 'App 相关链接' : 'App links'}>
-          <a class="button primary" href={downloads} {...externalLinkAttrs(downloads)}>{isZh ? '查看 APK 下载' : 'Find APK downloads'}</a>
-          <a class="button outline" href="#compatibility">{isZh ? '兼容性与安装' : 'Compatibility and installation'}</a>
-        </nav>
-        <p class="app-requirements">{isZh ? 'Android 8.0 或更新版本。无需账号。' : 'Android 8.0 or later. No account required.'}</p>
+        <h1>NXTKB App</h1>
+        <p class="lead">{isZh ? '通过蓝牙给键盘改键、查看设备状态、预览墨水屏主题和更新固件。' : 'Edit keymaps, check connected hardware, preview e-ink themes, and update firmware over Bluetooth.'}</p>
+        <div class="actions">
+          <a class="button primary" href="#download">{isZh ? '下载 App' : 'Download the app'}</a>
+          <a class="button outline" href="#compatibility">{isZh ? '支持的键盘' : 'Supported keyboards'}</a>
+        </div>
+        <p class="availability">{isZh ? `目前支持 ${availableNames}` : `Available on ${availableNames}`}</p>
       </div>
       <figure class="app-screen">
         <img src="/app/screenshots/keymap.jpg" alt={isZh ? '在 NXTKB Android App 查看 Ferris Sweep Pro 键位' : 'Ferris Sweep Pro keymap in the NXTKB Android app'} width="506" height="1120" />
       </figure>
     </header>
-    <section class="feature-grid" aria-label={isZh ? '主要功能' : 'Features'}>
-      {features.map(([title, body]) => <div><h2>{title}</h2><p>{body}</p></div>)}
+    <section id="download" aria-labelledby="download-heading">
+      <h2 id="download-heading">{isZh ? '下载与安装' : 'Download and install'}</h2>
+      <div class="platforms">
+        {availablePlatforms.map(platform => (
+          <section class="platform" aria-label={platform.name}>
+            <div class="platform-header">
+              <div>
+                <h3>{platform.name}</h3>
+                <p>{platform.requirements}</p>
+              </div>
+              <div class="platform-actions">
+                {platform.channels.map(({ label, href }) => (
+                  <a class="button outline" href={href} {...externalLinkAttrs(href)}>{label}</a>
+                ))}
+              </div>
+            </div>
+            {platform.installation.length > 0 && <details>
+              <summary>{isZh ? '安装和更新说明' : 'Installation and updates'}</summary>
+              <ol>{platform.installation.map(step => <li>{step}</li>)}</ol>
+            </details>}
+          </section>
+        ))}
+      </div>
+      {unavailableNames && <p class="availability platform-note">{isZh ? `当前暂无 ${unavailableNames} 版。` : `Currently unavailable for ${unavailableNames}.`}</p>}
+    </section>
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">{isZh ? '主要功能' : 'What you can do'}</h2>
+      <div class="feature-grid">
+        {features.map(([title, body]) => <div><h3>{title}</h3><p>{body}</p></div>)}
+      </div>
     </section>
     <section id="compatibility">
-      <h2>{isZh ? '兼容性与安装' : 'Compatibility and installation'}</h2>
+      <h2>{isZh ? '支持的键盘' : 'Supported keyboards'}</h2>
       <ul class="device-list">
         {devices.map(device => (
           <li><a href={`${base}/docs/setup/${device.guide}/`}>{device.name}</a><span>{device.features}</span></li>
         ))}
       </ul>
       <p>{isZh ? '可用功能取决于键盘已安装的固件和硬件。蓝牙改键要求固件启用 ZMK Studio，写入前需在键盘上解锁。' : 'Available features depend on your keyboard hardware and its installed firmware. Bluetooth editing requires ZMK Studio, and writes require unlocking Studio on the keyboard.'}</p>
-      <p>{isZh ? '从官方 GitHub Release 下载已签名 APK，并与同版本的 SHA256SUMS.txt 核对。Android 可能要求为下载来源允许安装应用。已安装试用版的用户，可以先保留试用版里的主题和备份。' : 'Download the signed APK from the official GitHub Release and check it against the matching SHA256SUMS.txt. Android may ask you to allow installation from your download source. If you use a test build, preserve any themes or backups you need before moving to the distribution app.'}</p>
-      <p>{isZh ? '蓝牙升级要求当前固件能进入兼容的蓝牙 DFU。没有入口时，请先用对应型号的 USB 固件升级。分别核对左右半和硬件组合。' : 'Bluetooth firmware updates require the installed firmware to enter compatible Bluetooth DFU. If it cannot, first update your keyboard with its matching USB firmware. Check the model and hardware for each half.'} <a href={`${base}/docs/firmware/how-to-flash-a-firmware/`}>{isZh ? 'USB 刷写指南' : 'USB flashing guide'}</a></p>
-      <ol>
-        <li>{isZh ? '在「固件」页选官方版本，或点「选择 UF2 文件」打开可信来源的文件。核对型号、左右半和屏幕或触控板配置。' : 'On the Firmware page, select an official release or use Choose a UF2 file to open a file from a trusted source. Verify the model, half, and display or trackpad configuration.'}</li>
-        <li>{isZh ? '给要刷的半边接 USB 供电。App 提示后，按住左半 Q、W、E，或右半 I、O、P 的出厂键位约三秒。一次只让要刷的半边进入 DFU。' : 'Power the selected half by USB. When prompted, hold the factory Q, W, and E positions on the left half, or I, O, and P on the right, for about three seconds. Put only the selected half into DFU.'}</li>
-        <li>{isZh ? '等 App 显示校验完成。如果几秒后键盘仍无响应，再单按刚刷写半边的 Reset。' : 'Wait for the app to report verification complete. If the keyboard still does not respond after a few seconds, press Reset once on the updated half.'}</li>
-      </ol>
+      <details class="firmware-help">
+        <summary>{isZh ? '蓝牙固件升级步骤' : 'Bluetooth firmware update steps'}</summary>
+        <p>{isZh ? '蓝牙升级要求当前固件能进入兼容的蓝牙 DFU。没有入口时，请先用对应型号的 USB 固件升级。分别核对左右半和硬件组合。' : 'Bluetooth firmware updates require the installed firmware to enter compatible Bluetooth DFU. If it cannot, first update your keyboard with its matching USB firmware. Check the model and hardware for each half.'} <a href={`${base}/docs/firmware/how-to-flash-a-firmware/`}>{isZh ? 'USB 刷写指南' : 'USB flashing guide'}</a></p>
+        <ol>
+          <li>{isZh ? '在「固件」页选官方版本，或点「选择 UF2 文件」打开可信来源的文件。核对型号、左右半和屏幕或触控板配置。' : 'On the Firmware page, select an official release or use Choose a UF2 file to open a file from a trusted source. Verify the model, half, and display or trackpad configuration.'}</li>
+          <li>{isZh ? '保持目标半边通电，建议接 USB。App 提示后，按住左半 Q、W、E，或右半 I、O、P 的出厂位置约三秒。一次只让目标半边进入 DFU。' : 'Keep the target half powered, preferably by USB. When prompted, hold the factory Q, W, and E positions on the left half, or I, O, and P on the right, for about three seconds. Put only the target half into DFU.'}</li>
+          <li>{isZh ? '等 App 显示校验完成。如果几秒后键盘仍无响应，再单按刚刷写半边的 Reset。' : 'Wait for the app to report verification complete. If the keyboard still does not respond after a few seconds, press Reset once on the updated half.'}</li>
+        </ol>
+      </details>
     </section>
     <section>
       <h2>{isZh ? '连接与支持' : 'Connection and support'}</h2>
@@ -65,27 +127,42 @@ const devices = [
         <li>{isZh ? '选中手机所在蓝牙档位，在 App 扫描并完成 Android 配对。Android 12 及以上需允许附近设备，旧版本扫描需允许定位并打开系统定位。' : 'Select the phone’s Bluetooth profile, scan in the app, and complete Android pairing. Android 12+ needs Nearby devices permission. Earlier versions require location permission and the system location switch for scanning.'}</li>
         <li>{isZh ? '在设备页管理已保存键盘。墨水屏主题库保存在手机上，应用后键盘保留当前主题。' : 'Manage saved keyboards on the Devices page. The theme library stays on the phone, and the keyboard retains the applied e-ink theme.'}</li>
       </ul>
-      <p><a href={`${base}/docs/setup/connect/`}>{isZh ? '连接指南' : 'Connection guide'}</a> · <a href={`${base}/app/privacy/`}>{isZh ? '隐私政策' : 'Privacy policy'}</a> · <a href="mailto:sky_io@outlook.com">{isZh ? '联系支持' : 'Contact support'}</a></p>
+      <p><a href={`${base}/docs/setup/connect/`}>{isZh ? '连接指南' : 'Connection guide'}</a> · <a href={`${base}/app/privacy/`}>{isZh ? 'Android 隐私政策' : 'Android privacy policy'}</a> · <a href="mailto:sky_io@outlook.com">{isZh ? '联系支持' : 'Contact support'}</a></p>
     </section>
   </article>
 </SiteLayout>
 <style>
   .app-page { max-width: 1000px; padding-block: clamp(3rem, 8vw, 6rem); overflow-wrap: anywhere; }
-  .app-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .6fr); align-items: center; gap: 2.5rem; padding-bottom: 2.25rem; border-bottom: 1px solid var(--line); }
+  .app-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .6fr); align-items: center; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
   .app-screen { width: min(100%, 15rem); justify-self: center; margin: 0; }
-  .app-screen img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.1rem; }
-  h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.05; margin: 0 0 1.25rem; }
+  .app-screen img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.1rem; box-shadow: 0 18px 44px rgba(28, 24, 18, .12); }
+  h1 { font-size: clamp(2.85rem, 7vw, 5rem); line-height: 1.05; margin: 0 0 1.25rem; }
   .lead { max-width: 34rem; font-size: 1.15rem; color: var(--muted); }
-  .app-requirements { color: var(--muted); margin-bottom: 0; }
+  .availability { color: var(--muted); margin-bottom: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
-  h2 { font-size: 1.45rem; margin: 0 0 .65rem; }
+  h2 { font-size: clamp(1.55rem, 3vw, 2rem); margin: 0 0 1rem; }
+  h3 { font-size: 1.15rem; margin: 0; }
   p, li { line-height: 1.65; }
-  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
-  .feature-grid p, .device-list span { color: var(--muted); }
-  section { margin-top: 2.75rem; }
+  .app-page > section { margin-top: clamp(2.75rem, 6vw, 4.5rem); scroll-margin-top: 5rem; }
+  .platforms { display: grid; gap: 1rem; }
+  .platform { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: 1.2rem; background: var(--panel); }
+  .platform-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .platform-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+  .platform p, .feature-grid p { color: var(--muted); margin: .35rem 0 0; }
+  .platform-note { margin-top: .95rem; }
+  .platform details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
+  summary { cursor: pointer; font-weight: 650; }
+  details ol { margin-block: .75rem 0; padding-inline-start: 1.5rem; }
+  details li + li { margin-top: .35rem; }
+  .firmware-help { border-block: 1px solid var(--line); padding-block: 1rem; }
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+  .feature-grid > div { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .device-list span { color: var(--muted); }
   .device-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
   .device-list li { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .5rem 1rem; border-bottom: 1px solid var(--line); padding: .85rem 0; }
   @media (max-width: 600px) {
     .app-hero, .feature-grid, .device-list li { grid-template-columns: 1fr; }
+    .app-hero { gap: 1.75rem; }
+    .app-screen { width: min(100%, 12.5rem); }
   }
 </style>
