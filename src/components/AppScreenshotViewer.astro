@@ -1,0 +1,156 @@
+---
+interface Props { lang: 'en' | 'zh' }
+const isZh = Astro.props.lang === 'zh';
+---
+
+<dialog class="screenshot-dialog" aria-label={isZh ? 'App 截图' : 'App screenshot'}>
+  <div class="screenshot-viewer">
+    <form method="dialog">
+      <button autofocus>{isZh ? '关闭' : 'Close'}</button>
+    </form>
+    <div class="screenshot-stage">
+      <img alt="" draggable="false" />
+    </div>
+    <div class="screenshot-controls">
+      <span>{isZh ? '双指缩放 · 放大后可拖动' : 'Pinch to zoom · Drag to move'}</span>
+      <div class="screenshot-zoom">
+        <button type="button" aria-label={isZh ? '缩小' : 'Zoom out'} data-zoom-out>−</button>
+        <button type="button" aria-label={isZh ? '放大' : 'Zoom in'} data-zoom-in>+</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type Point = { x: number; y: number };
+
+  const dialog = document.querySelector<HTMLDialogElement>('.screenshot-dialog');
+  const viewer = dialog?.querySelector<HTMLElement>('.screenshot-viewer');
+  const stage = viewer?.querySelector<HTMLElement>('.screenshot-stage');
+  const image = stage?.querySelector('img');
+  const zoomIn = viewer?.querySelector<HTMLButtonElement>('[data-zoom-in]');
+  const zoomOut = viewer?.querySelector<HTMLButtonElement>('[data-zoom-out]');
+
+  if (dialog && viewer && stage && image && zoomIn && zoomOut && typeof dialog.showModal === 'function') {
+    const mobile = matchMedia('(max-width: 600px), (pointer: coarse)');
+    const pointers = new Map<number, Point>();
+    const maxScale = 5;
+    let scale = 1;
+    let offset = { x: 0, y: 0 };
+    let fallbackSource = '';
+    let wasFullscreen = false;
+
+    const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+
+    const setView = (nextScale: number, x: number, y: number) => {
+      scale = nextScale;
+      const limitX = Math.max(0, (image.offsetWidth * scale - stage.clientWidth) / 2);
+      const limitY = Math.max(0, (image.offsetHeight * scale - stage.clientHeight) / 2);
+      offset = { x: clamp(x, -limitX, limitX), y: clamp(y, -limitY, limitY) };
+      stage.style.setProperty('--zoom', String(scale));
+      stage.style.setProperty('--pan-x', `${offset.x}px`);
+      stage.style.setProperty('--pan-y', `${offset.y}px`);
+      zoomOut.disabled = scale <= 1;
+      zoomIn.disabled = scale >= maxScale;
+    };
+
+    function zoomAt(next: number, before: Point, after: Point) {
+      const nextScale = clamp(next, 1, maxScale);
+      const ratio = nextScale / scale;
+      setView(nextScale, after.x - (before.x - offset.x) * ratio, after.y - (before.y - offset.y) * ratio);
+    }
+
+    stage.addEventListener('pointerdown', event => {
+      if (!mobile.matches || event.button !== 0 || pointers.size >= 2) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      stage.setPointerCapture(event.pointerId);
+    });
+
+    stage.addEventListener('pointermove', event => {
+      const previous = pointers.get(event.pointerId);
+      if (!previous) return;
+      const current = { x: event.clientX, y: event.clientY };
+      pointers.set(event.pointerId, current);
+      const peer = [...pointers.entries()].find(([id]) => id !== event.pointerId)?.[1];
+
+      if (!peer) {
+        setView(scale, offset.x + current.x - previous.x, offset.y + current.y - previous.y);
+        return;
+      }
+
+      const distance = Math.hypot(previous.x - peer.x, previous.y - peer.y);
+      if (distance < 1) return;
+      const bounds = stage.getBoundingClientRect();
+      const centerX = bounds.left + bounds.width / 2;
+      const centerY = bounds.top + bounds.height / 2;
+      const before = { x: (previous.x + peer.x) / 2 - centerX, y: (previous.y + peer.y) / 2 - centerY };
+      const after = { x: (current.x + peer.x) / 2 - centerX, y: (current.y + peer.y) / 2 - centerY };
+      zoomAt(scale * Math.hypot(current.x - peer.x, current.y - peer.y) / distance, before, after);
+    });
+
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) {
+      stage.addEventListener(type, event => pointers.delete(event.pointerId));
+    }
+
+    const center = { x: 0, y: 0 };
+    zoomIn.addEventListener('click', () => zoomAt(scale * 1.5, center, center));
+    zoomOut.addEventListener('click', () => zoomAt(scale / 1.5, center, center));
+    const fitPan = () => setView(scale, offset.x, offset.y);
+    new ResizeObserver(fitPan).observe(stage);
+    image.addEventListener('load', fitPan);
+    image.addEventListener('error', () => {
+      if (image.src !== fallbackSource) image.src = fallbackSource;
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>('.screenshot-link').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        fallbackSource = link.href;
+        image.alt = link.querySelector('img')?.alt ?? '';
+        image.src = mobile.matches && link.dataset.fullSrc ? link.dataset.fullSrc : fallbackSource;
+        setView(1, 0, 0);
+        dialog.showModal();
+        if (mobile.matches && document.fullscreenEnabled && viewer.requestFullscreen) {
+          void viewer.requestFullscreen().catch(() => {});
+        }
+      });
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const active = document.fullscreenElement === viewer;
+      if (active && !dialog.open) void document.exitFullscreen().catch(() => {});
+      if (wasFullscreen && !active && dialog.open) dialog.close();
+      wasFullscreen = active;
+    });
+
+    dialog.addEventListener('close', () => {
+      pointers.clear();
+      if (document.fullscreenElement === viewer) void document.exitFullscreen().catch(() => {});
+    });
+  }
+</script>
+
+<style>
+  .screenshot-dialog { max-width: calc(100% - 2rem); max-height: calc(100% - 2rem); padding: .65rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+  .screenshot-dialog::backdrop { background: rgba(20, 17, 15, .72); }
+  form { display: flex; justify-content: end; margin-bottom: .55rem; }
+  button { padding: .4rem .85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; font: inherit; cursor: pointer; }
+  img { max-height: calc(100dvh - 6.5rem); width: auto; height: auto; margin-inline: auto; border-radius: .6rem; object-fit: contain; }
+  .screenshot-controls { display: none; }
+
+  @media (max-width: 600px), (pointer: coarse) {
+    .screenshot-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; }
+    .screenshot-viewer { position: relative; width: 100%; height: 100%; background: #14110f; color: #fffdf8; }
+    .screenshot-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; }
+    img { max-height: 100%; max-width: 100%; margin: 0; border-radius: 0; transform: translate(var(--pan-x, 0px), var(--pan-y, 0px)) scale(var(--zoom, 1)); }
+    form, .screenshot-controls { position: absolute; z-index: 1; margin: 0; }
+    form { top: max(.75rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); }
+    button { min-height: 44px; background: #282521; border-color: #6e655c; }
+    button:disabled { color: #b6afa7; cursor: default; }
+    .screenshot-controls { display: flex; align-items: center; justify-content: space-between; gap: .65rem; right: max(.75rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom)); left: max(.75rem, env(safe-area-inset-left)); pointer-events: none; }
+    .screenshot-controls > span { padding: .45rem .65rem; border-radius: .5rem; background: #282521; font-size: .8rem; }
+    .screenshot-zoom { display: flex; gap: .4rem; pointer-events: auto; }
+    .screenshot-zoom button { min-width: 44px; font-size: 1.35rem; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import AppScreenshotViewer from './AppScreenshotViewer.astro';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 
 interface Props { lang?: 'en' | 'zh' }
@@ -108,7 +109,7 @@ const devices = [
         <p class="availability">{isZh ? `目前支持 ${availableNames}` : `Available on ${availableNames}`}</p>
       </div>
       <figure class="app-screen">
-        <a class="screenshot-link" href={heroScreenshot}>
+        <a class="screenshot-link" href={heroScreenshot} data-full-src={`${screenshotBase}/full/hero.webp`}>
           <img src={heroScreenshot} alt={isZh ? '在 NXTKB Android App 查看 Ferris Sweep Pro 键位' : 'Ferris Sweep Pro keymap in the NXTKB Android app'} width={isZh ? 505 : 506} height="1120" />
           <span>{viewScreenshot} <span aria-hidden="true">↗</span></span>
         </a>
@@ -145,19 +146,14 @@ const devices = [
         {features.map(({ image, title, body, alt }) => (
           <div class="feature-card">
             <div><h3>{title}</h3><p>{body}</p></div>
-            <a class="screenshot-link feature-shot" href={`${screenshotBase}/${image}.webp`}>
+            <a class="screenshot-link feature-shot" href={`${screenshotBase}/${image}.webp`} data-full-src={`${screenshotBase}/full/${image}.webp`}>
               <img src={`${screenshotBase}/${image}.webp`} alt={alt} width="768" height="624" loading="lazy" decoding="async" />
               <span>{viewScreenshot} <span aria-hidden="true">↗</span></span>
             </a>
           </div>
         ))}
       </div>
-      <dialog class="screenshot-dialog" aria-label={isZh ? 'App 截图' : 'App screenshot'}>
-        <form method="dialog">
-          <button autofocus>{isZh ? '关闭' : 'Close'}</button>
-        </form>
-        <img alt="" />
-      </dialog>
+      <AppScreenshotViewer lang={lang} />
     </section>
     <section id="compatibility">
       <h2>{isZh ? '支持的键盘' : 'Supported keyboards'}</h2>
@@ -187,22 +183,6 @@ const devices = [
     </section>
   </article>
 </SiteLayout>
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('.screenshot-dialog');
-  const preview = dialog?.querySelector('img');
-
-  if (dialog && preview && typeof dialog.showModal === 'function') {
-    document.querySelectorAll<HTMLAnchorElement>('.screenshot-link').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        preview.src = link.href;
-        preview.alt = link.querySelector('img')?.alt ?? '';
-        dialog.showModal();
-      });
-    });
-  }
-</script>
 <style>
   .app-page { max-width: 1000px; padding-block: clamp(3rem, 8vw, 6rem); overflow-wrap: anywhere; }
   .app-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .6fr); align-items: center; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
@@ -235,11 +215,6 @@ const devices = [
   .screenshot-link > span { display: block; margin-top: .55rem; text-align: end; font-size: .85rem; font-weight: 650; }
   .screenshot-link:hover > span { text-decoration: underline; }
   .screenshot-link:focus-visible { outline: 2px solid var(--teal); outline-offset: .25rem; border-radius: .75rem; }
-  .screenshot-dialog { max-width: calc(100% - 2rem); max-height: calc(100% - 2rem); padding: .65rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
-  .screenshot-dialog::backdrop { background: rgba(20, 17, 15, .72); }
-  .screenshot-dialog form { display: flex; justify-content: end; margin-bottom: .55rem; }
-  .screenshot-dialog button { padding: .4rem .85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; font: inherit; cursor: pointer; }
-  .screenshot-dialog img { max-height: calc(100dvh - 6.5rem); width: auto; height: auto; margin-inline: auto; border-radius: .6rem; object-fit: contain; }
   .device-list span { color: var(--muted); }
   .device-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
   .device-list li { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .5rem 1rem; border-bottom: 1px solid var(--line); padding: .85rem 0; }
