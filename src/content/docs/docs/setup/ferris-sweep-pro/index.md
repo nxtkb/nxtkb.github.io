@@ -11,14 +11,14 @@ See the [Android app](/app/) for connection, keymap editing, and compatible firm
 
 ## Hardware and Versions
 
-The trackpad-aware left-half filenames apply to firmware v1.3.0 and later. See the release notes for the correct filenames on earlier versions.
+From v1.3.1, choose the left firmware by its display and the right firmware by its trackpad. See the release notes for earlier versions.
 
 | Version | Extra hardware | Left firmware | Right firmware |
 | :--- | :--- | :--- | :--- |
 | Basic | — | `sweep_left.uf2` | `sweep_right.uf2` |
 | E-ink | Left e-ink display | `sweep_left_display.uf2` | `sweep_right.uf2` |
-| Trackpad | Right Cirque trackpad | `sweep_left_trackpad.uf2` | `sweep_right_trackpad.uf2` |
-| Full / Flagship | E-ink display and trackpad | `sweep_left_display_trackpad.uf2` | `sweep_right_trackpad.uf2` |
+| Trackpad | Right Cirque trackpad | `sweep_left.uf2` | `sweep_right_trackpad.uf2` |
+| Full / Flagship | E-ink display and trackpad | `sweep_left_display.uf2` | `sweep_right_trackpad.uf2` |
 
 The versions share the same keymap. Choose the firmware pair that matches the hardware on each half.
 
@@ -61,6 +61,8 @@ See the [Codex usage guide](/blog/codex-micro-chatgpt-protocol/) and [Codex laye
 ## Firmware Updates
 
 Download prebuilt UF2 files from [Sweep Pro Releases](https://github.com/nxtkb/Sweep-Pro/releases), then select the pair in the hardware table above. The [flashing guide](../../firmware/how-to-flash-a-firmware/) walks through entering the bootloader and copying each file.
+
+When first upgrading to v1.3.1, update both halves to enable trackpad discovery. A right half on older firmware can still send input. App v0.8.0 reads the hardware list when it connects, so reconnect the App if the right half came online later.
 
 When upgrading to firmware with split USB power reporting, update both halves from the same release. When first enabling Codex Bluetooth support, forget the old host pairing, clear the corresponding ZMK Bluetooth profile, and pair again to refresh the cached HID report map.
 

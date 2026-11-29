@@ -11,14 +11,14 @@ Ferris Sweep Pro 是 34 键矮轴分体键盘，支持 USB-C、蓝牙、双带�
 
 ## 硬件与版本
 
-左半带触控板配置的文件名适用于 v1.3.0 及后续版本。安装旧版本时请查看该版本的配对文件说明。
+从 v1.3.1 起，左半按有无墨水屏选包，右半按有无触控板选包。安装旧版本时请查看对应的发布说明。
 
 | 版本 | 附加硬件 | 左半固件 | 右半固件 |
 | :--- | :--- | :--- | :--- |
 | 基础版 | — | `sweep_left.uf2` | `sweep_right.uf2` |
 | 墨水屏版 | 左侧墨水屏 | `sweep_left_display.uf2` | `sweep_right.uf2` |
-| 触控板版 | 右侧 Cirque 触控板 | `sweep_left_trackpad.uf2` | `sweep_right_trackpad.uf2` |
-| 全功能版／旗舰版 | 墨水屏与触控板 | `sweep_left_display_trackpad.uf2` | `sweep_right_trackpad.uf2` |
+| 触控板版 | 右侧 Cirque 触控板 | `sweep_left.uf2` | `sweep_right_trackpad.uf2` |
+| 全功能版／旗舰版 | 墨水屏与触控板 | `sweep_left_display.uf2` | `sweep_right_trackpad.uf2` |
 
 四种版本共用一份键位配置，固件按左右两半实际安装的硬件选择。
 
@@ -61,6 +61,8 @@ Ferris Sweep Pro 是 34 键矮轴分体键盘，支持 USB-C、蓝牙、双带�
 ## 固件更新
 
 从 [Sweep Pro 发布版本](https://github.com/nxtkb/Sweep-Pro/releases)下载 UF2，按上方硬件表选择左右半配套文件。[刷写指南](../../firmware/how-to-flash-a-firmware/)说明如何进入烧录盘并复制对应固件。
+
+首次升级到 v1.3.1 时，更新左右两半即可启用触控板识别。旧右半仍可提供输入。App v0.8.0 在连接时读取硬件列表；如果右半之后才开机，可重新连接 App 刷新列表。
 
 升级到支持分体 USB 供电上报的固件时，请把左右两半都更新到同一发布版本。首次启用 Codex 蓝牙支持后，请在电脑上忽略旧配对、清除键盘对应的 ZMK 蓝牙 profile，再重新配对，以更新缓存的 HID report map。
 
