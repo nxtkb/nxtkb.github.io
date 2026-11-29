@@ -18,18 +18,17 @@ const t = isZh
       lead:
         'NXTKB 面向长期写代码、创作和高频输入的人，提供超薄分体结构、ZMK 固件、触控板、电子墨水屏和可实时调整的键位体验。',
       buy: '查看 Ferris Sweep Pro',
-      docs: '阅读使用文档',
+      app: '了解 NXTKB App',
       featuresTitle: '为高频输入重新设计',
       featuresLead: '不是把传统键盘一分为二，而是从手指路径、桌面空间和固件可控性重新组织输入体验。',
       productsTitle: '产品',
       productsLead: '先聚焦最成熟的 Ferris Sweep Pro，再逐步扩展配件和后续形态。',
       docsTitle: '上手不靠猜',
       docsLead: '连接、刷固件、改键、理解默认层级，都应该能在几分钟内找到答案。',
-      toolsTitle: '测试和改键入口',
-      toolsLead: '收货后先用 NXTKB Input Tester 检查按键、鼠标键和滚轮事件；需要改键时继续使用官方 ZMK Studio。',
+      toolsTitle: '键盘管理与测试',
       trust: [
         ['中文支持', '微信和文档都面向国内用户'],
-        ['ZMK Studio', '日常改键无需重新刷机'],
+        ['手机改键', '通过蓝牙调整日常键位，无需重新刷机'],
         ['开源固件', '配置和键位可追溯、可扩展'],
         ['真实产品图', '先看清楚再决定是否购买'],
       ],
@@ -42,7 +41,7 @@ const t = isZh
       lead:
         'NXTKB builds low-profile split keyboards for people who code, write, and customize their tools. Get ZMK firmware, a Cirque trackpad, an e-ink display, and a layout designed for daily work.',
       buy: 'View Ferris Sweep Pro',
-      docs: 'Read the docs',
+      app: 'Explore the NXTKB App',
       featuresTitle: 'Designed around high-frequency input',
       featuresLead:
         'This is not a conventional keyboard cut in half. It is a compact control surface shaped around finger travel, desk space, and firmware-level control.',
@@ -50,17 +49,18 @@ const t = isZh
       productsLead: 'Start with the fully featured Ferris Sweep Pro, then expand with accessories and upcoming devices.',
       docsTitle: 'Useful docs, not a maze',
       docsLead: 'Pairing, flashing firmware, editing keymaps, and understanding layers should be findable in minutes.',
-      toolsTitle: 'Tester and keymap tools',
-      toolsLead: 'After delivery, use NXTKB Input Tester to check keys, mouse buttons, and wheel events. For keymap edits, use the official ZMK Studio for now.',
+      toolsTitle: 'Manage and test your keyboard',
       trust: [
         ['Online support', 'Docs and direct contact are easy to find'],
-        ['ZMK Studio', 'Edit everyday keymaps without reflashing'],
+        ['Mobile keymap editing', 'Edit everyday keymaps over Bluetooth without reflashing'],
         ['Open firmware', 'Config and keymaps stay inspectable'],
         ['Real product media', 'See the hardware before you decide'],
       ],
     };
 
 const base = isZh ? '/zh' : '';
+const appHref = `${base}/app/`;
+const studioHref = 'https://zmk.studio/';
 ---
 
 <SiteLayout title={t.title} description={t.description} lang={lang}>
@@ -72,7 +72,7 @@ const base = isZh ? '/zh' : '';
       <p>{t.lead}</p>
       <div class="actions">
         <a class="button primary" href={`${base}/products/ferris-sweep-pro/`}>{t.buy}</a>
-        <a class="button secondary" href={`${base}/docs/setup/`}>{t.docs}</a>
+        <a class="button secondary" href={appHref}>{t.app}</a>
       </div>
     </div>
   </section>
@@ -107,8 +107,8 @@ const base = isZh ? '/zh' : '';
         </article>
         <article class="feature-card">
           <span class="mark">3</span>
-          <h3>{isZh ? 'ZMK Studio 支持' : 'ZMK Studio support'}</h3>
-          <p>{isZh ? '日常键位调整不需要重新编译固件，适合不断打磨自己工作流的用户。' : 'Tune your daily keymap without rebuilding firmware every time your workflow changes.'}</p>
+          <h3>{isZh ? '可自定义键位' : 'Customizable keymaps'}</h3>
+          <p>{isZh ? '按层配置常用按键与快捷键，让不同工作场景各有一套布局。' : 'Assign keys and shortcuts by layer to group the controls you need for different tasks.'}</p>
         </article>
       </div>
     </div>
@@ -132,7 +132,7 @@ const base = isZh ? '/zh' : '';
           <ProductImage src="/products/ferris-sweep/studio-card.jpg" alt="Ferris Sweep" variant="card" />
           <div class="body">
             <h3>Ferris Sweep</h3>
-            <p>{isZh ? '34 键矮轴无线分体键盘，支持热插拔和 ZMK Studio。' : '34-key low-profile wireless split keyboard with hot-swap switches and ZMK Studio support.'}</p>
+            <p>{isZh ? '34 键矮轴无线分体键盘，支持热插拔与实时改键。' : '34-key low-profile wireless split keyboard with hot-swap switches and live keymap editing.'}</p>
           </div>
         </a>
         <a class="product-card" href={`${base}/products/magnetic-stand/`}>
@@ -149,13 +149,6 @@ const base = isZh ? '/zh' : '';
             <p>{isZh ? '34 键 PBT 热升华矮轴键帽，提供白色和黑色。' : '34-key PBT dye-sub low-profile keycaps, available in white and black.'}</p>
           </div>
         </a>
-        <article class="product-card">
-          <ProductImage src="/products/ferris-sweep-pro/studio.png" alt="ZMK Studio" variant="card" />
-          <div class="body">
-            <h3>ZMK Studio</h3>
-            <p>{isZh ? '图形化实时改键，更适合第一次接触 34 键分体键盘的用户。' : 'Live graphical keymap editing for users new to compact split layouts.'}</p>
-          </div>
-        </article>
       </div>
     </div>
   </section>
@@ -179,22 +172,33 @@ const base = isZh ? '/zh' : '';
     <div class="wrap">
       <div class="section-title">
         <h2>{t.toolsTitle}</h2>
-        <p>{t.toolsLead}</p>
       </div>
-      <div class="info-grid">
+      <div class="info-grid home-tools-grid">
+        <a class="info-card link-card home-app-card" href={appHref}>
+          <h3>NXTKB App</h3>
+          <p>{isZh ? '在手机上改键、查看硬件状态、预览墨水屏主题和更新兼容固件。' : 'Edit keymaps, check connected hardware, preview e-ink themes, and update compatible firmware from your phone.'}</p>
+          <span>{isZh ? '查看介绍与下载' : 'Explore and download'}</span>
+        </a>
         <a class="info-card link-card" href="https://input-test.nxtkb.com" {...externalLinkAttrs('https://input-test.nxtkb.com')}>
-          <h3>{isZh ? 'NXTKB Input Tester' : 'NXTKB Input Tester'}</h3>
+          <h3>NXTKB Input Tester</h3>
           <p>{isZh ? '网页中直接测试键盘、鼠标键、滚轮和触控板相关输入。' : 'Test keyboard, mouse button, wheel, and trackpad-related input directly in the browser.'}</p>
         </a>
-        <a class="info-card link-card" href="https://zmk.studio" {...externalLinkAttrs('https://zmk.studio')}>
-          <h3>ZMK Studio</h3>
-          <p>{isZh ? '目前使用官方 ZMK Studio 做实时改键，未来再考虑 NXTKB 定制版。' : 'Use the official ZMK Studio for live keymap editing today; a custom NXTKB experience can come later.'}</p>
-        </a>
-        <a class="info-card link-card" href={`${base}/tools/`}>
-          <h3>{isZh ? '工具说明' : 'Tool guide'}</h3>
-          <p>{isZh ? '查看推荐使用顺序和源码入口。' : 'See the recommended workflow and source links.'}</p>
-        </a>
+      </div>
+      <div class="home-tool-links">
+        <a href={studioHref} {...externalLinkAttrs(studioHref)}>{isZh ? '在浏览器中打开 ZMK Studio' : 'Open ZMK Studio in your browser'}</a>
+        <a href={`${base}/tools/`}>{isZh ? '工具说明' : 'Tool guide'}</a>
       </div>
     </div>
   </section>
 </SiteLayout>
+
+<style>
+  .home-tools-grid > a { min-height: 0; }
+  .home-tools-grid .home-app-card { border-color: var(--teal); }
+  .home-app-card span { display: inline-block; margin-top: .75rem; color: var(--teal); font-weight: 700; text-decoration: underline; }
+  .home-tool-links { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }
+
+  @media (min-width: 861px) {
+    .home-tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
