@@ -1,6 +1,5 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import ProductImage from './ProductImage.astro';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 
 interface Props {
@@ -9,115 +8,112 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
+const appHref = isZh ? '/zh/app/' : '/app/';
+const testerHref = 'https://input-test.nxtkb.com/';
+const testerSourceHref = 'https://github.com/nxtkb/keyboard-mouse-tester';
+const studioHref = 'https://zmk.studio/';
+const studioDocsHref = 'https://zmk.dev/docs/features/studio';
 
 const t = isZh
   ? {
-      title: '工具 | NXTKB',
-      description: 'NXTKB 键盘测试和键位配置工具入口。',
-      eyebrow: 'Tools',
-      h1: '测试输入，调整键位，然后继续工作。',
-      lead:
-        '这里集中放 NXTKB 用户最常用的网页工具。测试键盘和鼠标输入使用 NXTKB Input Tester；日常改键目前继续使用官方 ZMK Studio。',
-      testerTitle: 'NXTKB Input Tester',
-      testerCopy:
-        '测试键盘按键、鼠标按键和滚轮输入，适合收货后检查、排查按键问题、验证触控板和鼠标层行为。',
+      title: '键盘工具',
+      description: '使用 NXTKB App 管理键盘，或在浏览器中测试输入和调整键位。',
+      appCopy: '在 Android 手机上通过蓝牙改键、查看硬件状态、编辑墨水屏主题和更新兼容固件。',
+      appAction: '查看介绍与下载',
+      screenshotAlt: 'NXTKB App 中的 Ferris Sweep Pro 键位',
+      webTitle: '网页工具',
+      testerCopy: '检查按键、鼠标按钮、滚轮和触控板输入。',
       testerAction: '打开键鼠测试',
       testerCode: '查看源码',
-      studioTitle: 'ZMK Studio',
-      studioCopy:
-        '官方 ZMK Studio 用于实时调整支持 Studio 的 ZMK 键盘键位。NXTKB 未来会考虑做定制体验，目前先使用官方工具。',
-      studioAction: '打开官方 Studio',
-      studioDocs: '查看 ZMK Studio 文档',
-      flowTitle: '推荐使用顺序',
-      flow: [
-        ['连接键盘', '确认蓝牙或 USB-C 已连接。'],
-        ['打开键鼠测试', '按下每个键，检查键盘、鼠标键和滚轮事件。'],
-        ['需要改键时打开 ZMK Studio', '保存后再回到键鼠测试验证。'],
-      ],
+      studioCopy: '在浏览器中为支持 Studio 的 ZMK 键盘实时改键。',
+      studioAction: '打开 ZMK Studio',
+      studioDocs: '查看官方文档',
     }
   : {
-      title: 'Tools | NXTKB',
-      description: 'NXTKB keyboard tester and keymap configuration tool links.',
-      eyebrow: 'Tools',
-      h1: 'Test input, tune the keymap, get back to work.',
-      lead:
-        'This page keeps the browser tools NXTKB users need most. Use NXTKB Input Tester for keyboard and mouse input checks, and use the official ZMK Studio for live keymap editing for now.',
-      testerTitle: 'NXTKB Input Tester',
-      testerCopy:
-        'Test keyboard keys, mouse buttons, and wheel input after delivery, while troubleshooting, or when validating trackpad and mouse-layer behavior.',
-      testerAction: 'Open tester',
+      title: 'Keyboard tools',
+      description: 'Manage your keyboard with the NXTKB App, or test input and edit keymaps in your browser.',
+      appCopy: 'Edit keymaps, check hardware status, customize e-ink themes, and update compatible firmware over Bluetooth on Android.',
+      appAction: 'Explore and download',
+      screenshotAlt: 'Ferris Sweep Pro keymap in the NXTKB App',
+      webTitle: 'Browser tools',
+      testerCopy: 'Check keyboard keys, mouse buttons, scroll wheel, and trackpad input.',
+      testerAction: 'Open input tester',
       testerCode: 'View source',
-      studioTitle: 'ZMK Studio',
-      studioCopy:
-        'The official ZMK Studio edits keymaps live on supported ZMK keyboards. NXTKB may build a customized experience later; for now, use the official tool.',
-      studioAction: 'Open official Studio',
-      studioDocs: 'Read ZMK Studio docs',
-      flowTitle: 'Recommended flow',
-      flow: [
-        ['Connect the keyboard', 'Pair over Bluetooth or plug in over USB-C.'],
-        ['Open the tester', 'Press each key and check keyboard, mouse button, and wheel events.'],
-        ['Open ZMK Studio when you need changes', 'Save the keymap, then return to the tester to verify it.'],
-      ],
+      studioCopy: 'Edit keymaps live in the browser on ZMK keyboards with Studio support.',
+      studioAction: 'Open ZMK Studio',
+      studioDocs: 'Read the official docs',
     };
 ---
 
-<SiteLayout title={t.title} description={t.description} lang={lang}>
-  <section class="hero">
-    <ProductImage src="/products/ferris-sweep-pro/studio.png" alt="" variant="hero" />
-    <div class="hero-content">
-      <p class="eyebrow">{t.eyebrow}</p>
-      <h1>{t.h1}</h1>
-      <p>{t.lead}</p>
-      <div class="actions">
-        <a class="button primary" href="https://input-test.nxtkb.com" {...externalLinkAttrs('https://input-test.nxtkb.com')}>{t.testerAction}</a>
-        <a class="button secondary" href="https://zmk.studio" {...externalLinkAttrs('https://zmk.studio')}>{t.studioAction}</a>
-      </div>
-    </div>
-  </section>
+<SiteLayout title={`${t.title} | NXTKB`} description={t.description} lang={lang}>
+  <div class="wrap tools-page">
+    <h1>{t.title}</h1>
 
-  <section class="section">
-    <div class="wrap product-grid">
-      <article class="product-card">
-        <img src="/keymaps/ferris-sweep-pro/ferris_sweep_pro_keymap_mouse_layer.svg" alt={t.testerTitle} />
-        <div class="body">
-          <h3>{t.testerTitle}</h3>
+    <section class="tools-app" aria-labelledby="tools-app-heading">
+      <div>
+        <h2 id="tools-app-heading">NXTKB App</h2>
+        <p>{t.appCopy}</p>
+        <a class="button primary" href={appHref}>{t.appAction}</a>
+      </div>
+      <img src="/app/screenshots/keymap.jpg" alt={t.screenshotAlt} width="506" height="1120" />
+    </section>
+
+    <section class="browser-tools" aria-labelledby="browser-tools-heading">
+      <h2 id="browser-tools-heading">{t.webTitle}</h2>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>NXTKB Input Tester</h3>
           <p>{t.testerCopy}</p>
           <div class="actions compact-actions">
-            <a class="button primary" href="https://input-test.nxtkb.com" {...externalLinkAttrs('https://input-test.nxtkb.com')}>{t.testerAction}</a>
-            <a class="button outline" href="https://github.com/nxtkb/keyboard-mouse-tester" {...externalLinkAttrs('https://github.com/nxtkb/keyboard-mouse-tester')}>{t.testerCode}</a>
+            <a class="button outline" href={testerHref} {...externalLinkAttrs(testerHref)}>{t.testerAction}</a>
+            <a class="tool-reference" href={testerSourceHref} {...externalLinkAttrs(testerSourceHref)}>{t.testerCode}</a>
           </div>
-        </div>
-      </article>
-      <article class="product-card">
-        <ProductImage src="/products/ferris-sweep-pro/studio.png" alt={t.studioTitle} variant="card" />
-        <div class="body">
-          <h3>{t.studioTitle}</h3>
+        </article>
+        <article class="info-card">
+          <h3>ZMK Studio</h3>
           <p>{t.studioCopy}</p>
           <div class="actions compact-actions">
-            <a class="button primary" href="https://zmk.studio" {...externalLinkAttrs('https://zmk.studio')}>{t.studioAction}</a>
-            <a class="button outline" href="https://zmk.dev/docs/features/studio" {...externalLinkAttrs('https://zmk.dev/docs/features/studio')}>{t.studioDocs}</a>
+            <a class="button outline" href={studioHref} {...externalLinkAttrs(studioHref)}>{t.studioAction}</a>
+            <a class="tool-reference" href={studioDocsHref} {...externalLinkAttrs(studioDocsHref)}>{t.studioDocs}</a>
           </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="wrap">
-      <div class="section-title">
-        <h2>{t.flowTitle}</h2>
+        </article>
       </div>
-      <div class="path-list">
-        {t.flow.map(([label, copy], index) => (
-          <article class="path-step">
-            <span>{index + 1}</span>
-            <div>
-              <h3>{label}</h3>
-              <p>{copy}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </SiteLayout>
+
+<style>
+  .tools-page { max-width: 1000px; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  h1 { margin: 0 0 1.5rem; font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.1; }
+  h2 { margin: 0; }
+
+  .tools-app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(7.5rem, .4fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.35rem, 4vw, 2.5rem);
+    border: 1px solid var(--teal);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+
+  .tools-app h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+  .tools-app p { max-width: 32rem; margin: .75rem 0 1.25rem; color: var(--muted); line-height: 1.65; }
+  .tools-app img { display: block; width: min(100%, 8rem); height: auto; justify-self: center; border: 1px solid var(--line); border-radius: .75rem; }
+
+  .browser-tools { margin-top: 2.5rem; }
+  .browser-tools h2 { margin-bottom: 1rem; font-size: 1.4rem; }
+  .browser-tools .info-card { min-height: 0; }
+  .browser-tools .actions { align-items: center; gap: .5rem 1rem; }
+  .tool-reference { color: var(--muted); font-size: .9rem; }
+
+  @media (min-width: 641px) {
+    .browser-tools .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .tools-app { grid-template-columns: 1fr; }
+    .tools-app img { display: none; }
+  }
+</style>
