@@ -13,6 +13,9 @@ type AppPlatform = { name: string } & ({
 const { lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
 const base = isZh ? '/zh' : '';
+const screenshotBase = `/app/screenshots/${lang}`;
+const heroScreenshot = isZh ? '/app/screenshots/keymap.jpg' : `${screenshotBase}/hero.webp`;
+const viewScreenshot = isZh ? '查看大图' : 'View screenshot';
 const platforms: AppPlatform[] = [
   {
     name: 'Android',
@@ -39,16 +42,52 @@ const unavailablePlatforms = platforms.filter(platform => platform.status === 'u
 const separator = isZh ? '、' : ', ';
 const availableNames = availablePlatforms.map(({ name }) => name).join(separator);
 const unavailableNames = unavailablePlatforms.map(({ name }) => name).join(separator);
-const features = isZh ? [
-  ['键位与旋钮', '通过蓝牙读取、编辑和保存键位。支持 NXTKB 旋钮扩展的固件还可按层设置旋转动作。'],
-  ['墨水屏主题', '在带屏的 Sweep Pro 上预览和编辑布局，添加文字或图形。应用前由键盘渲染并检查布局。'],
-  ['固件升级', '查看对应型号的官方版本，或选择本地 UF2 文件。支持兼容蓝牙 DFU 的键盘可在 App 内刷写。'],
-  ['离线键位与打字练习', '离线浏览内置键位和本机快照，用键盘的实际布局练习打字。'],
-] : [
-  ['Keymaps and encoders', 'Read, edit, and save key bindings over Bluetooth. Firmware with the NXTKB encoder extension also supports per-layer rotation bindings.'],
-  ['E-ink themes', 'Preview and edit layouts with text and graphics on a display-equipped Sweep Pro. The keyboard renders and checks the layout before you apply it.'],
-  ['Firmware updates', 'Find official releases for your model or choose a local UF2 file. Keyboards with compatible Bluetooth DFU can install updates in the app.'],
-  ['Offline layouts and practice', 'Browse factory layouts and saved snapshots offline. Practice typing with your keyboard’s physical layout.'],
+const features = [
+  {
+    image: 'encoder',
+    title: isZh ? '键位与旋钮' : 'Keymaps and encoders',
+    body: isZh ? '通过蓝牙读取、编辑和保存键位。支持 NXTKB 旋钮扩展的固件还可按层设置旋转动作。'
+      : 'Read, edit, and save key bindings over Bluetooth. Firmware with the NXTKB encoder extension also supports per-layer rotation bindings.',
+    alt: isZh ? '左侧旋钮的按压与顺、逆时针旋转动作设置' : 'Press, clockwise, and counterclockwise bindings for the left encoder',
+  },
+  {
+    image: 'hardware',
+    title: isZh ? '设备状态' : 'Device status',
+    body: isZh ? '查看左右手电量和 Studio 解锁状态。在支持硬件发现的固件上，可查看旋钮和触控板的连接状态。'
+      : 'Check battery levels for both halves and the Studio lock state. With compatible firmware, see the connection status of encoders and the trackpad.',
+    alt: isZh ? 'Sweep Pro 的左右手电量与硬件详情中的旋钮、触控板状态'
+      : 'Sweep Pro battery levels and hardware details for the encoders and trackpad',
+  },
+  {
+    image: 'eink',
+    title: isZh ? '墨水屏主题' : 'E-ink themes',
+    body: isZh ? '在带屏的 Sweep Pro 上预览和编辑布局，添加文字或图形。应用前由键盘渲染并检查布局。'
+      : 'Preview and edit layouts with text and graphics on a display-equipped Sweep Pro. The keyboard renders and checks the layout before you apply it.',
+    alt: isZh ? '墨水屏当前画面与主题预览' : 'Current e-ink display and theme preview',
+  },
+  {
+    image: 'firmware',
+    title: isZh ? '固件升级' : 'Firmware updates',
+    body: isZh ? '查看对应型号的官方版本，或选择本地 UF2 文件。支持兼容蓝牙 DFU 的键盘可在 App 内刷写。'
+      : 'Find official releases for your model or choose a local UF2 file. Keyboards with compatible Bluetooth DFU can install updates in the app.',
+    alt: isZh ? 'Ferris Sweep Pro 的官方固件、选择 UF2 文件和蓝牙刷写入口'
+      : 'Ferris Sweep Pro firmware release with options to choose a UF2 file or update over Bluetooth',
+  },
+  {
+    image: 'offline',
+    title: isZh ? '离线键位' : 'Offline layouts',
+    body: isZh ? '无需连接键盘，即可查看官方出厂布局和保存在手机上的键位快照。'
+      : 'Browse factory layouts and keymap snapshots stored on your phone without connecting a keyboard.',
+    alt: isZh ? '离线查看 Ferris Sweep Pro 的官方出厂布局' : 'Offline view of the Ferris Sweep Pro factory layout',
+  },
+  {
+    image: 'practice',
+    title: isZh ? '打字练习' : 'Typing practice',
+    body: isZh ? '按真实键盘布局练习，支持键位入门、计时和定词数练习。'
+      : 'Practice on your keyboard’s physical layout with key drills, timed sessions, or a fixed word count.',
+    alt: isZh ? '定词数打字练习和 Ferris Sweep Pro 键位提示'
+      : 'Fixed-word-count typing practice with the Ferris Sweep Pro key layout',
+  },
 ];
 const devices = [
   { name: 'Ferris Sweep', guide: 'ferris-sweep', features: isZh ? '改键、离线布局和固件升级' : 'Keymap editing, offline layouts, and firmware updates' },
@@ -69,7 +108,10 @@ const devices = [
         <p class="availability">{isZh ? `目前支持 ${availableNames}` : `Available on ${availableNames}`}</p>
       </div>
       <figure class="app-screen">
-        <img src="/app/screenshots/keymap.jpg" alt={isZh ? '在 NXTKB Android App 查看 Ferris Sweep Pro 键位' : 'Ferris Sweep Pro keymap in the NXTKB Android app'} width="506" height="1120" />
+        <a class="screenshot-link" href={heroScreenshot}>
+          <img src={heroScreenshot} alt={isZh ? '在 NXTKB Android App 查看 Ferris Sweep Pro 键位' : 'Ferris Sweep Pro keymap in the NXTKB Android app'} width={isZh ? 505 : 506} height="1120" />
+          <span>{viewScreenshot} <span aria-hidden="true">↗</span></span>
+        </a>
       </figure>
     </header>
     <section id="download" aria-labelledby="download-heading">
@@ -100,8 +142,22 @@ const devices = [
     <section aria-labelledby="features-heading">
       <h2 id="features-heading">{isZh ? '主要功能' : 'What you can do'}</h2>
       <div class="feature-grid">
-        {features.map(([title, body]) => <div><h3>{title}</h3><p>{body}</p></div>)}
+        {features.map(({ image, title, body, alt }) => (
+          <div class="feature-card">
+            <div><h3>{title}</h3><p>{body}</p></div>
+            <a class="screenshot-link feature-shot" href={`${screenshotBase}/${image}.webp`}>
+              <img src={`${screenshotBase}/${image}.webp`} alt={alt} width="768" height="624" loading="lazy" decoding="async" />
+              <span>{viewScreenshot} <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        ))}
       </div>
+      <dialog class="screenshot-dialog" aria-label={isZh ? 'App 截图' : 'App screenshot'}>
+        <form method="dialog">
+          <button autofocus>{isZh ? '关闭' : 'Close'}</button>
+        </form>
+        <img alt="" />
+      </dialog>
     </section>
     <section id="compatibility">
       <h2>{isZh ? '支持的键盘' : 'Supported keyboards'}</h2>
@@ -131,6 +187,22 @@ const devices = [
     </section>
   </article>
 </SiteLayout>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.screenshot-dialog');
+  const preview = dialog?.querySelector('img');
+
+  if (dialog && preview && typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('.screenshot-link').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        preview.src = link.href;
+        preview.alt = link.querySelector('img')?.alt ?? '';
+        dialog.showModal();
+      });
+    });
+  }
+</script>
 <style>
   .app-page { max-width: 1000px; padding-block: clamp(3rem, 8vw, 6rem); overflow-wrap: anywhere; }
   .app-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, .6fr); align-items: center; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
@@ -155,8 +227,19 @@ const devices = [
   details ol { margin-block: .75rem 0; padding-inline-start: 1.5rem; }
   details li + li { margin-top: .35rem; }
   .firmware-help { border-block: 1px solid var(--line); padding-block: 1rem; }
-  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
-  .feature-grid > div { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; }
+  .feature-card { display: flex; flex-direction: column; gap: 1rem; padding: clamp(.85rem, 2.4vw, 1.25rem); background: var(--panel); border: 1px solid var(--line); border-radius: 1.2rem; }
+  .screenshot-link { display: block; color: var(--teal); text-decoration: none; cursor: zoom-in; }
+  .feature-shot { margin-top: auto; }
+  .feature-shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
+  .screenshot-link > span { display: block; margin-top: .55rem; text-align: end; font-size: .85rem; font-weight: 650; }
+  .screenshot-link:hover > span { text-decoration: underline; }
+  .screenshot-link:focus-visible { outline: 2px solid var(--teal); outline-offset: .25rem; border-radius: .75rem; }
+  .screenshot-dialog { max-width: calc(100% - 2rem); max-height: calc(100% - 2rem); padding: .65rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+  .screenshot-dialog::backdrop { background: rgba(20, 17, 15, .72); }
+  .screenshot-dialog form { display: flex; justify-content: end; margin-bottom: .55rem; }
+  .screenshot-dialog button { padding: .4rem .85rem; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; font: inherit; cursor: pointer; }
+  .screenshot-dialog img { max-height: calc(100dvh - 6.5rem); width: auto; height: auto; margin-inline: auto; border-radius: .6rem; object-fit: contain; }
   .device-list span { color: var(--muted); }
   .device-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
   .device-list li { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .5rem 1rem; border-bottom: 1px solid var(--line); padding: .85rem 0; }
