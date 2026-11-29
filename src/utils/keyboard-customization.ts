@@ -1,3 +1,5 @@
+import { sweepPhotos, sweepPreview } from './ferris-sweep-renderings';
+
 export type KeyboardModel = 'sweep' | 'sweep-pro';
 export interface CustomizationOption { value: string; label: string; swatch?: string; copy?: string }
 export interface CustomizationGroup { key: string; title: string; hint: string; layout: 'swatches' | 'chips' | 'cards'; selected: string; options: CustomizationOption[] }
@@ -25,10 +27,10 @@ export function customizationPreview(model: KeyboardModel, color: string, keycap
     const pair = proImages[color] ?? proImages.white;
     return { key: pair[keycaps === 'black' ? 1 : 0], exact: Boolean(proImages[color]) };
   }
-  return { key: color === 'blue' ? 'blue' : 'red', exact: color === 'blue' || color === 'red' };
+  return sweepPreview(color);
 }
 export function customizationPhotos(model: KeyboardModel) {
   return model === 'sweep-pro'
     ? Object.values(proImages).flat().map((key) => ({ key, src: `/products/ferris-sweep-pro/${key}.png`, crop: [0, 390, 2000, 740] as [number, number, number, number] }))
-    : [{ key: 'red', src: '/products/ferris-sweep/sweep-1.png', crop: [0, 790, 1728, 850] as [number, number, number, number] }, { key: 'blue', src: '/products/ferris-sweep/sweep-2.png', crop: [0, 790, 1728, 850] as [number, number, number, number] }];
+    : sweepPhotos;
 }

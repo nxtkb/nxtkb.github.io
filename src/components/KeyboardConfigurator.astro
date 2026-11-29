@@ -2,6 +2,7 @@
 import ProductVisual from './ProductVisual.astro';
 import { sweepProVersions } from '../utils/sweep-pro-config.mjs';
 import { customizationGroups, customizationPhotos, customizationPreview, type KeyboardModel } from '../utils/keyboard-customization';
+import { sweepPreviewNote } from '../utils/ferris-sweep-renderings';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 interface Props { lang: 'en' | 'zh'; model: KeyboardModel }
 const { lang, model } = Astro.props;
@@ -26,7 +27,7 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
     <div class="configurator-preview"><div class="configurator-preview-inner">
       <p class="product-kicker">{name}</p>
       <div class="configurator-art">{photos.map((photo) => <div data-preview={photo.key} hidden={photo.key !== initialPreview.key}><ProductVisual src={photo.src} alt={isZh ? `${name} 外壳与键帽搭配参考` : `${name} case and keycap appearance reference`} crop={photo.crop} /></div>)}</div>
-      <p class="configurator-image-note" data-photo-note>{pro ? (isZh ? '图示配备电子墨水屏与触控板，实际模块以所选配置为准。' : 'Display and trackpad shown. Included modules depend on your selection.') : (isZh ? '图示为所选外壳配色，图片仅作外观参考。' : 'Selected case color shown. Images are for appearance reference.')}</p>
+      <p class="configurator-image-note" data-photo-note>{pro ? (isZh ? '图示配备电子墨水屏与触控板，实际模块以所选配置为准。' : 'Display and trackpad shown. Included modules depend on your selection.') : sweepPreviewNote(customGroups[0].selected, lang)}</p>
       <div class="configurator-preview-summary" aria-hidden="true"><span data-preview-description>{initialLabels.map((item) => item.label).join(' · ')}</span></div>
       <div class="configurator-common"><span>34 {isZh ? '键分体' : 'split keys'}</span><span>{pro ? (isZh ? '双旋钮' : 'Dual encoders') : 'Choc V1'}</span><span>ZMK Studio</span></div>
     </div></div>
@@ -58,6 +59,7 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
 </keyboard-configurator>
 
 <script>
+  import { sweepPreviewNote } from '../utils/ferris-sweep-renderings';
   import { sweepProConfiguration } from '../utils/sweep-pro-config.mjs';
   import { customizationPreview, type KeyboardModel } from '../utils/keyboard-customization';
   class KeyboardConfigurator extends HTMLElement {
@@ -100,11 +102,16 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
           labels.push(selected.dataset.label!);
         }
         text('[data-preview-description]', labels.join(' · '));
-        const preview = customizationPreview(model, String(selection.get('color')), String(selection.get('keycaps') ?? 'white'));
+        const color = String(selection.get('color'));
+        const preview = customizationPreview(model, color, String(selection.get('keycaps') ?? 'white'));
         this.querySelectorAll<HTMLElement>('[data-preview]').forEach((photo) => { photo.hidden = photo.dataset.preview !== preview.key; });
-        text('[data-photo-note]', preview.exact
-          ? (pro ? (isZh ? '图示为所选外壳与键帽配色。屏幕与触控板以所选配置为准。' : 'Selected case and keycap colors shown. Display and trackpad depend on your selection.') : (isZh ? '图示为所选外壳配色，图片仅作外观参考。' : 'Selected case color shown. Images are for appearance reference.'))
-          : (isZh ? '该配色请咨询确认，图示为其他配色的外观参考。' : 'Confirm this color with the seller. Another color is shown for appearance reference.'));
+        if (pro) {
+          text('[data-photo-note]', preview.exact
+            ? (isZh ? '图示为所选外壳与键帽配色。屏幕与触控板以所选配置为准。' : 'Selected case and keycap colors shown. Display and trackpad depend on your selection.')
+            : (isZh ? '该配色请咨询确认，图示为其他配色的外观参考。' : 'Confirm this color with the seller. Another color is shown for appearance reference.'));
+        } else {
+          text('[data-photo-note]', sweepPreviewNote(color, isZh ? 'zh' : 'en'));
+        }
         const buy = this.querySelector<HTMLAnchorElement>('[data-buy]')!;
         buy.href = hardware.url;
         buy.setAttribute('aria-label', isZh ? `在淘宝确认并选购 ${this.dataset.product}，${[modules, ...labels].filter(Boolean).join('，')}` : `Confirm and buy ${this.dataset.product} on Taobao, ${[modules, ...labels].filter(Boolean).join(', ')}`);

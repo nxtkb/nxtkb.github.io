@@ -101,27 +101,17 @@ const copy = isZh ? {
   ]
 };
 const photo = {
-  "src": "/products/ferris-sweep/sweep-1.png",
-  "alt": isZh ? 'Ferris Sweep 分体键盘' : 'Ferris Sweep split keyboard'
+  "src": "/products/ferris-sweep/studio-red.jpg",
+  "alt": isZh ? '红色外壳的 Ferris Sweep 分体键盘' : 'Ferris Sweep split keyboard with a red case'
 };
 const secondaryPhoto = {
-  "src": "/products/ferris-sweep/sweep-2.png",
-  "alt": isZh ? 'Ferris Sweep 分体键盘' : 'Ferris Sweep split keyboard'
+  "src": "/products/ferris-sweep/studio-blue.jpg",
+  "alt": isZh ? '蓝色外壳的 Ferris Sweep 分体键盘' : 'Ferris Sweep split keyboard with a blue case'
 };
 ---
 <ProductDetailPage lang={lang} copy={copy} buyHref="https://item.taobao.com/item.htm?id=818899575086"
-  photo={{...photo, crop: [
-  0,
-  790,
-  1728,
-  850
-]}}
-  secondaryPhoto={{...secondaryPhoto, crop: [
-  0,
-  790,
-  1728,
-  850
-]}}
+  photo={{ ...photo, crop: [0, 0, 1728, 850] }}
+  secondaryPhoto={{ ...secondaryPhoto, crop: [0, 0, 1728, 850] }}
   configurator="sweep"
   docsPath="/docs/setup/ferris-sweep/"
   keymapPath="/keymaps/ferris-sweep/ferris_sweep_keymap_default_layer.svg"
