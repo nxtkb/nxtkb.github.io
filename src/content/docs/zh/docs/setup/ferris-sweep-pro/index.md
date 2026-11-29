@@ -7,14 +7,18 @@ Ferris Sweep Pro 是 34 键矮轴分体键盘，支持 USB-C、蓝牙、双带�
 
 外观图片、轴体、配色和购买选项见[官网产品页](/zh/products/ferris-sweep-pro/)。本页说明上手和日常使用。
 
+[Android App](/zh/app/) 提供连接、改键和兼容固件的升级说明。
+
 ## 硬件与版本
+
+左半带触控板配置的文件名适用于 v1.3.0 及后续版本。安装旧版本时请查看该版本的配对文件说明。
 
 | 版本 | 附加硬件 | 左半固件 | 右半固件 |
 | :--- | :--- | :--- | :--- |
 | 基础版 | — | `sweep_left.uf2` | `sweep_right.uf2` |
 | 墨水屏版 | 左侧墨水屏 | `sweep_left_display.uf2` | `sweep_right.uf2` |
-| 触控板版 | 右侧 Cirque 触控板 | `sweep_left.uf2` | `sweep_right_trackpad.uf2` |
-| 全功能版／旗舰版 | 墨水屏与触控板 | `sweep_left_display.uf2` | `sweep_right_trackpad.uf2` |
+| 触控板版 | 右侧 Cirque 触控板 | `sweep_left_trackpad.uf2` | `sweep_right_trackpad.uf2` |
+| 全功能版／旗舰版 | 墨水屏与触控板 | `sweep_left_display_trackpad.uf2` | `sweep_right_trackpad.uf2` |
 
 四种版本共用一份键位配置，固件按左右两半实际安装的硬件选择。
 

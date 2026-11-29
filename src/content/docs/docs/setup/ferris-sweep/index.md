@@ -7,6 +7,8 @@ NXTKB Ferris Sweep is a 34-key low-profile split keyboard with USB, Bluetooth, a
 
 See the [product page](/products/ferris-sweep/) for the keyboard gallery, Kailh Choc V1 switch options, colors, and optional magnetic stand kit.
 
+See the [Android app](/app/) for connection, keymap editing, and compatible firmware updates.
+
 ## First Setup
 
 1. Turn on both halves and connect the left/main half to your computer with a USB data cable.

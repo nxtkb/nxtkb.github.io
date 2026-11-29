@@ -1,0 +1,30 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import en from '../../public/app/privacy/en.json';
+import zh from '../../public/app/privacy/zh.json';
+import { externalLinkAttrs } from '../utils/external-links.mjs';
+interface Props { lang?: 'en' | 'zh' }
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const policy = isZh ? zh : en;
+---
+<SiteLayout title={`${policy.title} | NXTKB`} description={isZh ? 'nxtkb Android App 的权限、本地数据、联网及删除说明。' : 'Permissions, local storage, network requests and deletion in the nxtkb Android app.'} lang={lang}>
+  <article class="policy wrap">
+    <a class="back" href={isZh ? '/zh/app/' : '/app/'}>{isZh ? '← App 帮助与支持' : '← App help and support'}</a>
+    <h1>{policy.title}</h1>
+    <p class="updated">{policy.updated}</p>
+    {policy.sections.map((section) => <section>
+      <h2>{section.title}</h2>
+      {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </section>)}
+    <p><a href="mailto:sky_io@outlook.com">sky_io@outlook.com</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" {...externalLinkAttrs('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement')}>{isZh ? 'GitHub 隐私声明' : 'GitHub Privacy Statement'}</a></p>
+  </article>
+</SiteLayout>
+<style>
+  .policy { max-width: 840px; padding-block: 3rem 5rem; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.2; margin: 1.5rem 0 1rem; }
+  h2 { font-size: 1.3rem; margin: 2rem 0 .75rem; }
+  p { line-height: 1.85; margin-block: .75rem; }
+  .updated, .back { color: var(--muted); }
+  a { text-underline-offset: .2em; }
+</style>

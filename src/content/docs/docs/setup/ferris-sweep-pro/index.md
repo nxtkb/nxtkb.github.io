@@ -7,14 +7,18 @@ Ferris Sweep Pro is a 34-key low-profile split keyboard with USB-C, Bluetooth, t
 
 See the [product page](/products/ferris-sweep-pro/) for product photos, switch choices, colors, and purchase options. This guide covers setup and everyday use.
 
+See the [Android app](/app/) for connection, keymap editing, and compatible firmware updates.
+
 ## Hardware and Versions
+
+The trackpad-aware left-half filenames apply to firmware v1.3.0 and later. See the release notes for the correct filenames on earlier versions.
 
 | Version | Extra hardware | Left firmware | Right firmware |
 | :--- | :--- | :--- | :--- |
 | Basic | — | `sweep_left.uf2` | `sweep_right.uf2` |
 | E-ink | Left e-ink display | `sweep_left_display.uf2` | `sweep_right.uf2` |
-| Trackpad | Right Cirque trackpad | `sweep_left.uf2` | `sweep_right_trackpad.uf2` |
-| Full / Flagship | E-ink display and trackpad | `sweep_left_display.uf2` | `sweep_right_trackpad.uf2` |
+| Trackpad | Right Cirque trackpad | `sweep_left_trackpad.uf2` | `sweep_right_trackpad.uf2` |
+| Full / Flagship | E-ink display and trackpad | `sweep_left_display_trackpad.uf2` | `sweep_right_trackpad.uf2` |
 
 The versions share the same keymap. Choose the firmware pair that matches the hardware on each half.
 

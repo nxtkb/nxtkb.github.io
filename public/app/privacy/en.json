@@ -1,0 +1,57 @@
+{
+  "title": "NXTKB Android App Privacy Policy",
+  "updated": "Last updated: November 29, 2026",
+  "sections": [
+    {
+      "title": "Operator and scope",
+      "paragraphs": [
+        "The nxtkb Android app is operated by 金就砺电子科技（杭州）有限公司 (Hangzhou Jinjiuli Electronic Technology Co., Ltd.). Privacy and support contact: sky_io@outlook.com. This policy describes the app's current Bluetooth keyboard management, display themes, offline typing practice, and firmware updates.",
+        "The app has no user account, advertising SDK, analytics SDK, automatic crash reporting service, or NXTKB cloud account backend. It reads keyboard configuration; it does not record the text you type in other apps."
+      ]
+    },
+    {
+      "title": "Bluetooth and information stored on your phone",
+      "paragraphs": [
+        "To find and manage a compatible keyboard, the app processes Bluetooth device names and addresses, pairing and connection status, and the device information, serial number, battery information, physical layout, keymaps and behavior definitions provided by the keyboard.",
+        "Saved keyboard records (including names, nicknames, Bluetooth addresses and selected models), keymap snapshots and restore backups, language and appearance preferences are stored in the app's private storage on your phone. Some device information is only used in memory during a connection. This information is not uploaded to NXTKB or included in firmware release queries. Keymap edits are sent directly to the keyboard over Bluetooth after you connect and unlock it.",
+        "Theme names, layouts, and image data used for e-ink themes are stored in app-private storage. Android gives the app access to an image you select. When you preview or apply a theme, the required display data is sent directly to the keyboard over Bluetooth. Typing practice runs on the phone."
+      ]
+    },
+    {
+      "title": "Permissions",
+      "paragraphs": [
+        "Android 12 and later: Nearby devices permissions allow Bluetooth scanning and connections. Android 11 and earlier: Android requires Location permission and the system Location switch for Bluetooth scanning. The app does not request geographic coordinates or use this permission to determine your location. It does not request background location.",
+        "You can revoke permissions in Android Settings. Without Bluetooth permissions, scanning and keyboard editing are unavailable; bundled official layout previews, saved offline views and this policy remain accessible."
+      ]
+    },
+    {
+      "title": "Internet requests and third-party services",
+      "paragraphs": [
+        "The Firmware page queries api.github.com for public releases from the selected NXTKB firmware repository. A query runs when you open that page without a cached release and when you request a refresh. If you request a firmware update, the app also downloads the verified firmware file from GitHub before transferring it to the keyboard over Bluetooth. Basic Bluetooth editing and offline layout browsing do not require these requests.",
+        "GitHub receives the network IP address, selected public repository path and standard HTTPS request metadata, including an NXTKB app/version User-Agent. Keyboard addresses, serial numbers, nicknames, keymaps and typed text are not included. GitHub's processing and retention are governed by the GitHub Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement.",
+        "Opening a release link, an online policy or the support page launches your browser. GitHub, the website hosting provider and any other site you choose to visit receive normal browser request information such as your IP address and browser metadata. No private repository credentials or API tokens are embedded in the app."
+      ]
+    },
+    {
+      "title": "Support",
+      "paragraphs": [
+        "When you email support, we receive your email address, message and any files or diagnostics you choose to send. We use these to handle your request and necessary follow-up, retain them for that purpose and any legally required retention, and handle deletion requests at sky_io@outlook.com. Do not send passwords or unrelated personal information."
+      ]
+    },
+    {
+      "title": "Retention and deletion",
+      "paragraphs": [
+        "Local records remain until you remove them or clear the app's data. The Devices page’s saved-keyboard menu lets you remove a keyboard's saved record, offline snapshot and restore backup. Android Settings → Apps → nxtkb → Storage → Clear storage, or uninstalling the app, removes the remaining local app data. Android automatic cloud backup is disabled for this app.",
+        "Removing app data does not erase keymaps already saved on the keyboard or remove the Android Bluetooth pairing. Manage those separately on the keyboard or in Android Bluetooth settings. Emails and files you share outside the app are controlled by the receiving app or service. There is no NXTKB account to delete."
+      ]
+    },
+    {
+      "title": "Security, children and updates",
+      "paragraphs": [
+        "The app uses Android's app-private storage, Android-managed Bluetooth pairing and HTTPS for firmware release queries. No method of storage or transmission can guarantee absolute security.",
+        "The app is a keyboard configuration utility and is not specifically directed at children under 13. If you believe personal information concerning a child has been provided to support, contact us to request review and deletion.",
+        "We update this policy when app behavior changes. The date above identifies this version. The app bundles an offline copy. For privacy questions or requests relating to information you sent us, email sky_io@outlook.com."
+      ]
+    }
+  ]
+}

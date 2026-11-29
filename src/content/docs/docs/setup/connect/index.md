@@ -73,6 +73,4 @@ If volume or media actions do not work:
 2. After firmware changes that alter the HID report format, forget the keyboard on the affected host, select that host's profile on the keyboard, clear it with `BT_CLR`, and pair again. Clear only the affected profile. The control's physical position depends on your current keymap.
 3. If letters still work but media keys do not, consider a Basic build for that host, after checking its key-code limitations. Re-pair again after switching formats. A different encoder binding alone does not change the report format.
 
-In a local Sweep Pro left-with-display **trial firmware** test on an Honor PPG-AN00 running Android 16 (2026-11-17), Full with a fresh pairing produced normal letters but no encoder volume response. Basic with a fresh pairing worked in both volume directions. The trial included experimental modules; this is not a compatibility verdict for all Honor/Android devices or a validation of every released firmware version. Full remains the default.
-
 ZMK documents both the [Full/Basic compatibility tradeoff and the need to refresh changed HID descriptors](https://zmk.dev/docs/config/system#hid).

@@ -7,6 +7,8 @@ NXTKB Ferris Sweep 是 34 键矮轴分体键盘，支持 USB、蓝牙和 ZMK Stu
 
 键盘图集、凯华 Choc V1 轴体、配色和磁吸支架套餐见[官网产品页](/zh/products/ferris-sweep/)。
 
+[Android App](/zh/app/) 提供连接、改键和兼容固件的升级说明。
+
 ## 第一次上手
 
 1. 打开左右两半电源，用能传数据的 USB 线连接左侧主控半边与电脑。

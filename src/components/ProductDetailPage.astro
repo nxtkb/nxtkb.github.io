@@ -21,7 +21,7 @@ const purchaseHref = configurator ? '#choose' : buyHref;
 <ProductLayout title={`${t.name} | NXTKB`} description={t.description} lang={lang} product={{ name: t.name, buyHref: purchaseHref, price: t.price }}>
   <section class="product-hero" id="overview"><div class="product-wrap">
     <h1>{t.headline}</h1><p class="product-intro">{t.intro}</p><p class="product-price">{t.price}</p>
-    <div class="product-actions"><a class="product-button" href={purchaseHref} {...externalLinkAttrs(purchaseHref)}>{configurator ? (isZh ? '定制你的 Sweep' : 'Customize your Sweep') : (isZh ? '淘宝选购' : 'Buy on Taobao')}</a><a class="product-link" href={docsPath ? `${base}${docsPath}` : '#details'}>{isZh ? (docsPath ? '使用文档' : '了解细节') : (docsPath ? 'Read the docs' : 'Explore the details')}</a></div>
+    <div class="product-actions"><a class="product-button" href={purchaseHref} {...externalLinkAttrs(purchaseHref)}>{configurator ? (isZh ? '定制你的 Sweep' : 'Customize your Sweep') : (isZh ? '淘宝选购' : 'Buy on Taobao')}</a><a class="product-link" href={docsPath ? `${base}${docsPath}` : '#details'}>{isZh ? (docsPath ? '使用文档' : '了解细节') : (docsPath ? 'Read the docs' : 'Explore the details')}</a>{configurator === 'sweep' && <a class="product-link" href={`${base}/app/`}>Android App</a>}</div>
   </div><div class="product-hero-stage"><div class="product-wrap"><ProductVisual {...photo} eager /></div></div></section>
   <div class="product-wrap product-facts">{t.facts.map(([value, label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>
   <section class="product-section" id="details"><div class="product-wrap product-story">
