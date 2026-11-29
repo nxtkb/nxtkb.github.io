@@ -1,18 +1,19 @@
 ---
 import ProductVisual from './ProductVisual.astro';
-import { sweepProVersions } from '../utils/sweep-pro-config.mjs';
-import { customizationGroups, customizationPhotos, customizationPreview, type KeyboardModel } from '../utils/keyboard-customization';
-import { sweepPreviewNote } from '../utils/ferris-sweep-renderings';
+import { sweepProConfiguration, sweepProVersions } from '../utils/sweep-pro-config.mjs';
+import { customizationGroups, sweepProPreview, type KeyboardModel } from '../utils/keyboard-customization';
+import { sweepPhotos, sweepPreview, sweepPreviewNote } from '../utils/ferris-sweep-renderings';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 interface Props { lang: 'en' | 'zh'; model: KeyboardModel }
 const { lang, model } = Astro.props;
 const isZh = lang === 'zh';
 const pro = model === 'sweep-pro';
 const name = pro ? 'Ferris Sweep Pro' : 'Ferris Sweep';
-const initial = pro ? sweepProVersions.find((v) => v.id === 'full')! : { price: 600, url: 'https://item.taobao.com/item.htm?id=818899575086' };
+const initial = pro ? sweepProConfiguration(true, true)! : { id: 'base', price: 600, url: 'https://item.taobao.com/item.htm?id=818899575086' };
 const customGroups = customizationGroups(model, lang);
-const photos = customizationPhotos(model);
-const initialPreview = customizationPreview(model, customGroups[0].selected);
+const initialColor = customGroups[0].selected;
+const initialKeycaps = customGroups.find((group) => group.key === 'keycaps')?.selected ?? 'white';
+const initialSweepPreview = sweepPreview(initialColor);
 const hardwareGroups = pro ? (isZh ? [
   { key: 'display', title: '电子墨水屏', question: '状态信息，随时可见。', options: [{ value: 'true', title: '配备电子墨水屏', copy: '1.54 英寸，查看电量、连接和当前层级。', delta: '已选' }, { value: 'false', title: '无需电子墨水屏', copy: '保留简洁的输入体验。', delta: '− ¥100' }] },
   { key: 'trackpad', title: 'Cirque 触控板', question: '把光标控制留在手边。', options: [{ value: 'true', title: '配备 Cirque 触控板', copy: '40mm 圆形触控板，支持移动、点击与滚动。', delta: '已选' }, { value: 'false', title: '无需触控板', copy: '搭配你习惯的外置鼠标。', delta: '− ¥130' }] },
@@ -26,8 +27,24 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
   <div class="configurator-grid">
     <div class="configurator-preview"><div class="configurator-preview-inner">
       <p class="product-kicker">{name}</p>
-      <div class="configurator-art">{photos.map((photo) => <div data-preview={photo.key} hidden={photo.key !== initialPreview.key}><ProductVisual src={photo.src} alt={isZh ? `${name} 外壳与键帽搭配参考` : `${name} case and keycap appearance reference`} crop={photo.crop} /></div>)}</div>
-      <p class="configurator-image-note" data-photo-note>{pro ? (isZh ? '图示配备电子墨水屏与触控板，实际模块以所选配置为准。' : 'Display and trackpad shown. Included modules depend on your selection.') : sweepPreviewNote(customGroups[0].selected, lang)}</p>
+      <div class:list={['configurator-art', { 'configurator-art-pro': pro }]}>
+        {pro ? (
+          <img
+            data-pro-preview
+            src={sweepProPreview(initial.id, initialColor, initialKeycaps)}
+            alt={[name, ...initialLabels.slice(0, 2).map((item) => item.label), ...hardwareGroups.map((group) => group.options[0].title)].join(' · ')}
+            width="1440"
+            height="533"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : sweepPhotos.map((photo) => (
+          <div data-preview={photo.key} hidden={photo.key !== initialSweepPreview.key}>
+            <ProductVisual src={photo.src} alt={isZh ? `${name} 外壳配色参考` : `${name} case color reference`} crop={photo.crop} />
+          </div>
+        ))}
+      </div>
+      <p class="configurator-image-note" data-photo-note>{pro ? (isZh ? '图片为配色渲染参考。' : 'Rendered colors are for reference.') : sweepPreviewNote(initialColor, lang)}</p>
       <div class="configurator-preview-summary" aria-hidden="true"><span data-preview-description>{initialLabels.map((item) => item.label).join(' · ')}</span></div>
       <div class="configurator-common"><span>34 {isZh ? '键分体' : 'split keys'}</span><span>{pro ? (isZh ? '双旋钮' : 'Dual encoders') : 'Choc V1'}</span><span>ZMK Studio</span></div>
     </div></div>
@@ -59,9 +76,9 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
 </keyboard-configurator>
 
 <script>
-  import { sweepPreviewNote } from '../utils/ferris-sweep-renderings';
+  import { sweepPreview, sweepPreviewNote } from '../utils/ferris-sweep-renderings';
   import { sweepProConfiguration } from '../utils/sweep-pro-config.mjs';
-  import { customizationPreview, type KeyboardModel } from '../utils/keyboard-customization';
+  import { sweepProPreview, type KeyboardModel } from '../utils/keyboard-customization';
   class KeyboardConfigurator extends HTMLElement {
     connectedCallback() {
       if (this.dataset.initialized) return;
@@ -70,13 +87,14 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
       const model = this.dataset.model as KeyboardModel;
       const pro = model === 'sweep-pro';
       const form = this.querySelector('form')!;
+      const previewImage = this.querySelector<HTMLImageElement>('[data-pro-preview]');
       const text = (selector: string, value: string) => { this.querySelector(selector)!.textContent = value; };
       let configurationText = '';
       const update = () => {
         const selection = new FormData(form);
         const display = selection.get('display') === 'true';
         const trackpad = selection.get('trackpad') === 'true';
-        const hardware = pro ? sweepProConfiguration(display, trackpad)! : { price: 600, url: 'https://item.taobao.com/item.htm?id=818899575086' };
+        const hardware = pro ? sweepProConfiguration(display, trackpad)! : { id: 'base', price: 600, url: 'https://item.taobao.com/item.htm?id=818899575086' };
         text('[data-price]', `¥${hardware.price}`);
         const headerPrice = isZh ? `¥${hardware.price} 起` : `From ¥${hardware.price}`;
         this.closest('.site-shell')?.querySelectorAll<HTMLElement>('[data-header-price]').forEach((price) => {
@@ -103,13 +121,15 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
         }
         text('[data-preview-description]', labels.join(' · '));
         const color = String(selection.get('color'));
-        const preview = customizationPreview(model, color, String(selection.get('keycaps') ?? 'white'));
-        this.querySelectorAll<HTMLElement>('[data-preview]').forEach((photo) => { photo.hidden = photo.dataset.preview !== preview.key; });
-        if (pro) {
-          text('[data-photo-note]', preview.exact
-            ? (isZh ? '图示为所选外壳与键帽配色。屏幕与触控板以所选配置为准。' : 'Selected case and keycap colors shown. Display and trackpad depend on your selection.')
-            : (isZh ? '该配色请咨询确认，图示为其他配色的外观参考。' : 'Confirm this color with the seller. Another color is shown for appearance reference.'));
+        if (previewImage) {
+          const src = sweepProPreview(hardware.id, color, String(selection.get('keycaps')));
+          if (previewImage.getAttribute('src') !== src) {
+            previewImage.src = src;
+            previewImage.alt = [this.dataset.product, ...labels.slice(0, 2), modules].join(' · ');
+          }
         } else {
+          const preview = sweepPreview(color);
+          this.querySelectorAll<HTMLElement>('[data-preview]').forEach((photo) => { photo.hidden = photo.dataset.preview !== preview.key; });
           text('[data-photo-note]', sweepPreviewNote(color, isZh ? 'zh' : 'en'));
         }
         const buy = this.querySelector<HTMLAnchorElement>('[data-buy]')!;
@@ -220,6 +240,8 @@ const initialLabels = customGroups.map((group) => ({ title: group.title, label: 
     .configurator-option-content { min-height: 5.5rem; padding: 1.1rem; }
   }
   @media (min-width: 761px) and (max-height: 700px) { .configurator-preview { top: 5rem; } .configurator-art { padding-block: 1rem; } }
+  .configurator-art.configurator-art-pro { padding: 0; }
+  .configurator-art-pro img { width: 100%; height: auto; }
   .configurator-art [hidden] { display: none; }
   .configurator-price-note { color: var(--product-muted); font-size: .8rem; line-height: 1.8; margin: .7rem 0 1rem; }
   .configurator-selection-list { display: grid; gap: .8rem; margin: 1.6rem 0; font-size: .85rem; }

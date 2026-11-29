@@ -1,14 +1,23 @@
-import { sweepPhotos, sweepPreview } from './ferris-sweep-renderings';
-
 export type KeyboardModel = 'sweep' | 'sweep-pro';
 export interface CustomizationOption { value: string; label: string; swatch?: string; copy?: string }
 export interface CustomizationGroup { key: string; title: string; hint: string; layout: 'swatches' | 'chips' | 'cards'; selected: string; options: CustomizationOption[] }
+
+const sweepProCaseColors = [
+  ['white', '白色', 'White', '#f6f6f3'],
+  ['black', '黑色', 'Black', '#27282b'],
+  ['green', '绿色', 'Green', '#285a43'],
+  ['blue', '蓝色', 'Blue', '#268bbd'],
+  ['red', '深红', 'Dark red', '#8b253b'],
+  ['orange', '橙色', 'Orange', '#ef8537'],
+  ['gold', '金色', 'Gold', '#b99a53'],
+  ['christmas', '圣诞绿', 'Christmas green', '#254c36'],
+] as const;
 
 export function customizationGroups(model: KeyboardModel, lang: 'en' | 'zh'): CustomizationGroup[] {
   const zh = lang === 'zh';
   const pro = model === 'sweep-pro';
   const colorChoices = pro
-    ? [['white', '白色', 'White', '#f6f6f3'], ['black', '黑色', 'Black', '#27282b'], ['green', '绿色', 'Green', '#285a43'], ['blue', '蓝色', 'Blue', '#268bbd'], ['red', '深红', 'Dark red', '#8b253b'], ['orange', '橙色', 'Orange', '#ef8537'], ['gold', '金色', 'Gold', '#b99a53'], ['christmas', '圣诞绿', 'Christmas green', '#254c36']]
+    ? sweepProCaseColors
     : [['red', '红色', 'Red', '#b34748'], ['blue', '蓝色', 'Blue', '#268bbd'], ['black', '黑色', 'Black', '#27282b'], ['white', '白色', 'White', '#f6f6f3'], ['green', '绿色', 'Green', '#285a43'], ['orange', '橙色', 'Orange', '#ef8537'], ['gold', '金色', 'Gold', '#b99a53'], ['christmas', '圣诞绿', 'Christmas green', '#254c36'], ['custom', '双色 / 自定义', 'Two-tone / custom', 'linear-gradient(135deg, #eee 50%, #27282b 50%)']];
   const groups: CustomizationGroup[] = [{ key: 'color', title: zh ? '外壳配色' : 'Case color', hint: zh ? '选择桌面的主色调，可选配色以商品页为准。' : 'Set the tone for your desk. Available colors are shown on the product listing.', layout: 'swatches', selected: pro ? 'white' : 'red', options: colorChoices.map(([value, cn, en, swatch]) => ({ value, label: zh ? cn : en, swatch })) }];
   if (pro) groups.push({ key: 'keycaps', title: zh ? '键帽配色' : 'Keycap color', hint: zh ? '黑白键帽，搭配不同外壳。' : 'Pair black or white keycaps with your case.', layout: 'swatches', selected: 'white', options: [{ value: 'white', label: zh ? '白色键帽' : 'White keycaps', swatch: '#f6f6f3' }, { value: 'black', label: zh ? '黑色键帽' : 'Black keycaps', swatch: '#27282b' }] });
@@ -20,17 +29,8 @@ export function customizationGroups(model: KeyboardModel, lang: 'en' | 'zh'): Cu
   return groups;
 }
 
-// These are existing product photographs. Hardware options do not change the photographed modules.
-const proImages: Record<string, [string, string]> = { white: ['56', '62'], black: ['61', '67'], green: ['57', '64'], blue: ['58', '65'], red: ['59', '66'], orange: ['60', '63'] };
-export function customizationPreview(model: KeyboardModel, color: string, keycaps = 'white') {
-  if (model === 'sweep-pro') {
-    const pair = proImages[color] ?? proImages.white;
-    return { key: pair[keycaps === 'black' ? 1 : 0], exact: Boolean(proImages[color]) };
-  }
-  return sweepPreview(color);
-}
-export function customizationPhotos(model: KeyboardModel) {
-  return model === 'sweep-pro'
-    ? Object.values(proImages).flat().map((key) => ({ key, src: `/products/ferris-sweep-pro/${key}.png`, crop: [0, 390, 2000, 740] as [number, number, number, number] }))
-    : sweepPhotos;
+export function sweepProPreview(hardware: string, color: string, keycaps: string) {
+  const caseColor = sweepProCaseColors.find(([value]) => value === color)?.[0] ?? 'white';
+  const keycapColor = keycaps === 'black' ? 'black' : 'white';
+  return `/products/ferris-sweep-pro/configurator/${hardware}-${caseColor}-${keycapColor}.webp`;
 }
