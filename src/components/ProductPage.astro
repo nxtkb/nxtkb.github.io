@@ -19,7 +19,7 @@ const t = isZh ? {
   description: 'Ferris Sweep Pro，34 键无线分体键盘。双旋钮、ZMK Studio 实时改键，可选电子墨水屏与 Cirque 触控板。',
   headline: ['少一些按键，', '多一些自如。'],
   intro: '34 键无线分体键盘。左右两半各自摆放，搭配触控板，打字、移动光标和滚动都在手边。',
-  buy: '选择配置', explore: '探索触控板',
+  buy: '选择配置',
   heroAlt: '桌面上的黑色 Ferris Sweep Pro，左半装有电子墨水屏，右半装有圆形触控板',
   heroNote: '图示含选配的电子墨水屏和 Cirque 触控板',
   facts: [['34 键', '分体式矮轴布局'], ['双旋钮', '旋转与按压控制'], ['蓝牙 + USB-C', '无线或有线连接'], ['4000mAh', '左右合计电池容量']],
@@ -44,7 +44,7 @@ const t = isZh ? {
   description: 'Ferris Sweep Pro: a 34-key wireless split keyboard with dual encoders, ZMK Studio, and optional e-ink display and Cirque trackpad.',
   headline: ['Fewer keys.', 'More room to work.'],
   intro: 'A 34-key wireless split keyboard. Position each half where you want it and add a trackpad to keep typing, pointing, and scrolling within reach.',
-  buy: 'Choose your setup', explore: 'Explore the trackpad',
+  buy: 'Choose your setup',
   heroAlt: 'Black Ferris Sweep Pro halves on a desk, with an e-ink display on the left and a circular trackpad on the right',
   heroNote: 'Shown with the optional e-ink display and Cirque trackpad',
   facts: [['34 keys', 'Low-profile split layout'], ['Dual encoders', 'Turn and press to control'], ['Bluetooth + USB-C', 'Wireless or wired'], ['4000mAh', 'Combined battery capacity']],
@@ -78,7 +78,6 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
           <a class="product-button" href="#choose">{t.buy}</a>
           <span class="sweep-pro-price">{startingPriceLabel}</span>
         </div>
-        <a class="sweep-pro-explore" href="#details"><span aria-hidden="true">↓</span>{t.explore}</a>
       </div>
     </div>
     <figure class="sweep-pro-hero-art">
@@ -162,21 +161,6 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
   .sweep-pro-hero a:focus-visible { outline-color: #daedcb; }
   .sweep-pro-price { color: #e5ecdf; font-size: .95rem; white-space: nowrap; }
 
-  .sweep-pro-explore {
-    display: inline-flex;
-    align-items: center;
-    gap: .65rem;
-    width: fit-content;
-    min-height: 2.75rem;
-    margin-top: .8rem;
-    color: #d4e6d2;
-    font-size: .89rem;
-    text-decoration: none;
-  }
-
-  .sweep-pro-explore span { font-size: 1.15rem; }
-  .sweep-pro-explore:hover { color: #fff; text-decoration: underline; text-underline-offset: .3em; }
-
   .sweep-pro-hero-art { position: absolute; inset: 0 0 0 auto; width: 76%; height: 100%; margin: 0; }
   .sweep-pro-hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .sweep-pro-hero-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, #14231c, #14231cd4 7%, transparent 27%); content: ''; pointer-events: none; }
@@ -206,13 +190,12 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
 
   @media (max-width: 900px) {
     .sweep-pro-hero { min-height: 0; }
-    .sweep-pro-hero-inner { padding-block: 2.25rem .1rem; }
+    .sweep-pro-hero-inner { padding-block: 2.25rem .85rem; }
     .sweep-pro-hero-copy { width: 100%; }
     .sweep-pro-name { margin-bottom: .85rem; }
     .sweep-pro-hero h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); }
     .sweep-pro-intro { max-width: 30rem; margin-top: .9rem; }
     .sweep-pro-hero-actions { margin-top: 1.15rem; }
-    .sweep-pro-explore { margin-top: .25rem; }
     .sweep-pro-hero-art { position: relative; inset: auto; width: 100%; height: auto; }
     .sweep-pro-hero-art img { height: auto; }
     .sweep-pro-hero-art::after { background: linear-gradient(180deg, #14231c, transparent 20%); }
