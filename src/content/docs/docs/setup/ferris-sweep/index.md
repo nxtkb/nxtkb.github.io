@@ -23,7 +23,7 @@ See the [Android app](/app/) for connection, keymap editing, and compatible firm
 - Hold both for the function layer, including Bluetooth profile selection, output switching, Studio unlock, and entry to the Codex layer.
 - The mouse layer provides pointer, wheel, and mouse-button controls through keys. Full bindings and the Codex layer are shown in the [keymap guide](../keymap/ferris-sweep-keymap/).
 
-Use [ZMK Studio](https://zmk.studio/) for everyday keymap edits without rebuilding firmware. To change firmware features or maintain a source configuration, fork the [configuration repository](https://github.com/nxtkb/zmk-config-4-ferris-sweep) and follow [Update Keymaps](../keymap/how-to-update-keymaps/).
+Use the [NXTKB Android App](/app/) or [ZMK Studio](https://zmk.studio/) for everyday keymap edits without rebuilding firmware. With firmware v1.1.0 and App v0.9.0 or later, set default mouse-key pointer and scroll speeds and override them for USB or any of the five Bluetooth profiles. To change firmware features or maintain a source configuration, fork the [configuration repository](https://github.com/nxtkb/zmk-config-4-ferris-sweep) and follow [Update Keymaps](../keymap/how-to-update-keymaps/).
 
 The [configuration guide](../../firmware/ferris-sweep-configuration/) explains which files control Bluetooth, battery reporting, mouse keys, and other firmware behavior. Firmware files and shields use the name `cradio` for this keyboard.
 
@@ -44,7 +44,7 @@ Download prebuilt firmware from [Ferris Sweep Releases](https://github.com/nxtkb
 
 Filenames can include board and build suffixes. Select firmware from the Ferris Sweep repository, then follow the [flashing guide](../../firmware/how-to-flash-a-firmware/).
 
-Double-tap the reset button to enter the bootloader. If the button is unavailable, the keymap's `Boot` binding or two `RST`–`GND` shorts can also be used; see the flashing guide before opening the keyboard.
+Use Bluetooth in the App when the installed firmware can enter DFU. For USB flashing, double-press Reset or use the `Boot` binding to open the bootloader drive.
 
 Key-binding changes usually require updating only the left half. Changes to shared configuration or split behavior can require both halves. Use reset firmware only when you intend to clear saved settings, such as pairing information.
 

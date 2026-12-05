@@ -1,71 +1,31 @@
 ---
-title: "How to Flash a Firmware"
+title: "How to Flash Firmware"
 ---
 
-Flashing firmware is required when you make changes to your keyboard's configuration files (such as keymaps, features, or device settings) that cannot be updated dynamically. This guide covers the complete process for flashing firmware to NXTKB keyboards.
+Install firmware to update your keyboard or apply changes from a configuration repository. For everyday key changes, see [Update Keymaps](../../setup/keymap/how-to-update-keymaps/).
 
-## When to Flash Firmware
+## Choose a firmware file
 
-You need to flash firmware when:
-- You've modified keymap files in your configuration repository
-- You've updated configuration files (e.g., `sweep.conf`)
-- You need to reset Bluetooth pairing information or other stored information (like keymap updated from zmk studio)
+- For official firmware, download the matching `.uf2` from [Ferris Sweep Pro](https://github.com/nxtkb/Sweep-Pro/releases/latest) or [Ferris Sweep](https://github.com/nxtkb/zmk-config-4-ferris-sweep/releases/latest). Verify it against `SHA256SUMS.txt` on the release page.
+- For custom firmware, download the `.uf2` from GitHub Actions in your configuration fork or [build it locally](../build-your-own-firmware/).
 
-> **Note**: If you only need to change your keymap, consider using [ZMK Studio](../../setup/keymap/how-to-update-keymaps/) instead, which allows keymap updates without firmware re-flashing.
+Choose the image for the half you are updating. For Sweep Pro, match the left image to the presence of an e-ink display and the right image to the presence of a trackpad. The [Sweep Pro hardware table](../../setup/ferris-sweep-pro/#hardware-and-versions) lists the filenames.
 
-## Steps to Flash Firmware
+## Update over Bluetooth in the NXTKB App
 
-### 1. Obtain Firmware Files
+Bluetooth updates require a compatible bootloader and a DFU entry in the firmware currently installed on the selected half. If that half cannot enter Bluetooth DFU, use the USB steps below.
 
-You can get firmware files through two methods:
+1. Keep the selected half powered. In the [NXTKB Android App](/app/), open **Firmware**, select the keyboard model, then choose an official image or **Choose a UF2 file**. Select the exact hardware variant and tap **Continue**.
+2. When the App prompts you, put only that half into AdaDFU. Hold the factory `Q` + `W` + `E` positions on the left or `I` + `O` + `P` positions on the right for about three seconds.
+3. Tap **Find AdaDFU**, confirm that the device is the half you just put into DFU, then tap **Confirm and flash**. Keep the keyboard powered until the App reports that verification passed.
+4. If the keyboard still has not resumed normal operation a few seconds after verification, press Reset once on the updated half. Repeat for the other half if needed.
 
-**Option A: From GitHub Actions (Recommended)**
-- After pushing changes to your forked configuration repository
-- GitHub Actions will automatically build the firmware
-- Download the `.uf2` files from the workflow artifacts
+## Update over USB
 
-**Option B: From Official Releases**
-- Download pre-built firmware from the official repository releases:
-  - [Ferris Sweep Pro Releases](https://github.com/nxtkb/Sweep-Pro/releases)
-  - [zmk-config-4-ferris-sweep Releases](https://github.com/nxtkb/zmk-config-4-ferris-sweep/releases)
+1. Connect the half you want to update to your computer with a USB data cable.
+2. Double-press its Reset button to open the `NICENANO` bootloader drive. A key mapped to `&bootloader` can also open the drive.
+3. Copy the matching `.uf2` to the drive. Wait for the drive to disappear and the half to reboot. Repeat for the other half if needed.
 
-**Option C: Build Your Own**
-- See [Build Your Own Firmware](../build-your-own-firmware/) for custom builds
+## Clear saved settings
 
-### 2. Connect Your Keyboard Half with USB
-
-1. Connect either the left or right half of your keyboard to your computer using a USB-C cable
-2. for most changes (like keymap update), you only need to flash you main (left) half of keyboard.
-
-### 3. Enter Bootloader Mode
-
-Enter bootloader mode on the half you want to flash:
-
-- **Method 1**: Press the `&bootloader` key (requires keyboard to be connected to a device for typing)
-- **Method 2**: Double-click the physical reset button on the keyboard
-- **Method 3**: If the reset button is not working, quickly short-circuit the reset button twice
-- **Method 4**: As a last resort, quickly short-circuit the GND & RST pins of the controller twice (top left corner, second and third pins)
-
-> **Note**: When the keyboard enters bootloader mode, it will appear as a removable drive named "NICENANO" or similar.
-
-### 4. Flash the Firmware
-
-1. Once in bootloader mode, the keyboard will appear as a removable drive
-2. Copy the appropriate `.uf2` file to the drive:
-   - `xxx-left-xxx.uf2` → for the left half
-   - `xxx-right-xxx.uf2` → for the right half
-   - `xxx-reset-xxx.uf2` → for both halves. to clear Bluetooth pairing information (use when halves won't connect)
-
-3. The keyboard will automatically reboot after the file is copied
-4. Repeat for the other half if needed
-
-:::note[Firmware File Types]
-* **xxx-left-xxx.uf2**: Firmware for left hand.
-* **xxx-right-xxx.uf2**: Firmware for right hand.
-* **xxx-reset-xxx.uf2**: Firmware for clearing the controller of left or right half (Bluetooth reset).
-
-:::
-
-## Version History
-
-Check back regularly for new features and improvements to the firmware flashing process.
+Reserve `settings_reset.uf2` for an intentional reset of saved settings, including Bluetooth pairings and saved Studio edits on that controller. After clearing settings, flash the matching keyboard firmware over USB and pair again as needed.

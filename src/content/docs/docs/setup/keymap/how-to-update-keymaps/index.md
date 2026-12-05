@@ -2,7 +2,7 @@
 title: "How to Update Keymaps"
 ---
 
-There are three methods to update keymaps for NXTKB keyboards. We recommend **Method 1** (fork and modify repository) for permanent changes and **Method 2** (ZMK Studio) for quick adjustments without re-flashing.
+Use the [NXTKB Android App](/app/) or ZMK Studio for live edits. Fork the configuration repository if you want to maintain a source keymap or change firmware features.
 
 ## Method 1: Fork and Modify Configuration Repository (Recommended for Permanent Changes)
 
@@ -18,17 +18,13 @@ This method involves forking the official configuration repository, making your 
 
 > **Note**: This method requires re-flashing the firmware after making changes, but provides full control over your configuration and is ideal for permanent keymap changes. For detailed instructions on flashing firmware, see [How to Flash a Firmware](../../../firmware/how-to-flash-a-firmware/).
 
-## Method 2: ZMK Studio (Recommended for Quick Adjustments)
+## Method 2 — Edit live with NXTKB or ZMK Studio
 
-ZMK Studio allows you to modify keymaps and store them directly on your keyboard without needing to re-flash the firmware.
+On Android, open the [NXTKB App](/app/), connect to your keyboard over Bluetooth, and unlock Studio on the keyboard. Open **Keymap**, make your changes, and choose **Save** to keep them on the keyboard. Use **Discard** to return to the last saved layout.
 
-**Steps:**
-1. Visit <a href="https://zmk.studio/" target="_blank" rel="noopener noreferrer">ZMK Studio</a>
-2. Connect your keyboard via Bluetooth
-3. Make your desired keymap modifications
-4. Save the changes directly to your keyboard's storage
+With App v0.9.0 and compatible firmware, you can add blank layers, restore removed layers, and reorder layers. When a key still refers to a removed layer, the App marks the reference so you can clear it or assign a different layer.
 
-> **Note**: This method does not require firmware re-flashing, making it ideal for quick adjustments, testing, and temporary configurations.
+For browser-based editing, open <a href="https://zmk.studio/" target="_blank" rel="noopener noreferrer">ZMK Studio</a>, connect to the keyboard, unlock Studio, and save your changes from the editor.
 
 ## Method 3: Keyboard Editor with Forked Repository (Alternative Approach)
 

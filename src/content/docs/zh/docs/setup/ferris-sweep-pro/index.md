@@ -49,7 +49,7 @@ Ferris Sweep Pro 是 34 键矮轴分体键盘，支持 USB-C、蓝牙、双带�
 - **旋钮：** 字符层默认用左旋钮调音量、右旋钮调屏幕亮度；鼠标层改为调整指针和滚动速度，按下对应旋钮可恢复到 `1.00x`。
 - **触控板：** 滑动移动光标，轻点左击，轻点右下区域右击，沿右边缘上下滑动滚动。更多手势和速度调整见[触控板说明](../keymap/trackpad/)。
 - **墨水屏：** 查看两半电量、各自的 USB 供电标记、当前输出、分体连接和激活层；辅助行会随层切换显示 Agent 或触控板状态，详见[墨水屏说明](../../firmware/sweep-pro-display/)。
-- **日常改键：** 使用 [ZMK Studio](https://zmk.studio/) 修改键位并保存，无需重新编译固件。完整操作见[更新键位映射](../keymap/how-to-update-keymaps/)。
+- **日常改键：** 使用 [NXTKB Android App](/zh/app/) 或 [ZMK Studio](https://zmk.studio/) 修改并保存键位，无需重新编译固件。完整操作见[更新键位映射](../keymap/how-to-update-keymaps/)。
 - **复位键：** 单击重启对应半边；接着 USB 时，在 0.5 秒内双击可进入 `NICENANO` 烧录盘。
 
 ## Codex / ChatGPT 控制
@@ -60,9 +60,9 @@ Ferris Sweep Pro 是 34 键矮轴分体键盘，支持 USB-C、蓝牙、双带�
 
 ## 固件更新
 
-从 [Sweep Pro 发布版本](https://github.com/nxtkb/Sweep-Pro/releases)下载 UF2，按上方硬件表选择左右半配套文件。[刷写指南](../../firmware/how-to-flash-a-firmware/)说明如何进入烧录盘并复制对应固件。
+从 [Sweep Pro 发布版本](https://github.com/nxtkb/Sweep-Pro/releases)下载 UF2，按上方硬件表选择左右半配套文件。[刷写指南](../../firmware/how-to-flash-a-firmware/)介绍蓝牙和 USB 两种更新方式。
 
-首次升级到 v1.3.1 时，更新左右两半即可启用触控板识别。旧右半仍可提供输入。App v0.8.0 在连接时读取硬件列表；如果右半之后才开机，可重新连接 App 刷新列表。
+从早于 v1.3.1 的固件升级时，请更新左右两半以启用触控板识别。使用兼容固件和 NXTKB App v0.8.1 或更新版本时，设备页会自动显示检测到的触控板，并随右半连接或断开更新在线状态。
 
 升级到支持分体 USB 供电上报的固件时，请把左右两半都更新到同一发布版本。首次启用 Codex 蓝牙支持后，请在电脑上忽略旧配对、清除键盘对应的 ZMK 蓝牙 profile，再重新配对，以更新缓存的 HID report map。
 

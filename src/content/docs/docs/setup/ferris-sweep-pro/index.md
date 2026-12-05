@@ -49,7 +49,7 @@ Switches, keycap colors, kits, and the photo gallery are on the [product page](/
 - **Encoders:** on the character layers, the left encoder adjusts volume and the right adjusts screen brightness. On the mouse layer, they adjust pointer and scroll speed; pressing them resets the corresponding speed to `1.00x`.
 - **Trackpad:** slide to move the pointer, tap to left-click, tap the lower-right area to right-click, and slide along the right edge to scroll. More gestures and speed controls are in [Use the Trackpad](../keymap/trackpad/).
 - **Display:** check batteries, USB power for each half, the selected connection, split connection, and the active layer. The auxiliary row follows the layer to show Agent or trackpad status; see [E-Ink Display](../../firmware/sweep-pro-display/).
-- **Live keymap edits:** use [ZMK Studio](https://zmk.studio/) for everyday changes without rebuilding firmware. See [Update Keymaps](../keymap/how-to-update-keymaps/) for the full workflow.
+- **Live keymap edits:** use the [NXTKB Android App](/app/) or [ZMK Studio](https://zmk.studio/) to edit keymaps without rebuilding firmware. See [Update Keymaps](../keymap/how-to-update-keymaps/) for the full workflow.
 - **Reset button:** press once to restart that half. With USB connected, double-tap within 0.5 seconds to enter the `NICENANO` bootloader drive for flashing.
 
 ## Codex / ChatGPT Controls
@@ -60,9 +60,9 @@ See the [Codex usage guide](/blog/codex-micro-chatgpt-protocol/) and [Codex laye
 
 ## Firmware Updates
 
-Download prebuilt UF2 files from [Sweep Pro Releases](https://github.com/nxtkb/Sweep-Pro/releases), then select the pair in the hardware table above. The [flashing guide](../../firmware/how-to-flash-a-firmware/) walks through entering the bootloader and copying each file.
+Download prebuilt UF2 files from [Sweep Pro Releases](https://github.com/nxtkb/Sweep-Pro/releases), then select the pair in the hardware table above. The [flashing guide](../../firmware/how-to-flash-a-firmware/) covers Bluetooth and USB updates.
 
-When first upgrading to v1.3.1, update both halves to enable trackpad discovery. A right half on older firmware can still send input. App v0.8.0 reads the hardware list when it connects, so reconnect the App if the right half came online later.
+If upgrading from firmware earlier than v1.3.1, update both halves to enable trackpad discovery. With compatible firmware and NXTKB App v0.8.1 or later, the Devices page shows the trackpad when detected and updates its online status as the right half connects or disconnects.
 
 When upgrading to firmware with split USB power reporting, update both halves from the same release. When first enabling Codex Bluetooth support, forget the old host pairing, clear the corresponding ZMK Bluetooth profile, and pair again to refresh the cached HID report map.
 

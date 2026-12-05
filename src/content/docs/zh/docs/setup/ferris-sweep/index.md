@@ -23,7 +23,7 @@ NXTKB Ferris Sweep 是 34 键矮轴分体键盘，支持 USB、蓝牙和 ZMK Stu
 - 同时按住两侧层键，进入功能层，选择蓝牙 profile、切换输出、解锁 Studio 或进入 Codex 层。
 - 鼠标层通过按键提供指针、滚轮和鼠标键控制；具体绑定与 Codex 层见[键位指南](../keymap/ferris-sweep-keymap/)。
 
-日常改键可使用 [ZMK Studio](https://zmk.studio/)，无需重新编译固件。需要修改固件功能或长期维护源码配置时，可 fork [配置仓库](https://github.com/nxtkb/zmk-config-4-ferris-sweep)，按[更新键位映射](../keymap/how-to-update-keymaps/)操作。
+日常改键可使用 [NXTKB Android App](/zh/app/) 或 [ZMK Studio](https://zmk.studio/)，无需重新编译固件。固件 v1.1.0 配合 App v0.9.0 或更新版本，可设置鼠标键的全局光标和滚动速度，也可为 USB 或五个蓝牙档位分别设定速度。需要修改固件功能或长期维护源码配置时，可 fork [配置仓库](https://github.com/nxtkb/zmk-config-4-ferris-sweep)，按[更新键位映射](../keymap/how-to-update-keymaps/)操作。
 
 [配置文件说明](../../firmware/ferris-sweep-configuration/)介绍蓝牙、电池上报、鼠标键等功能对应的文件。本款键盘的固件和 shield 使用 `cradio` 名称。
 
@@ -44,7 +44,7 @@ NXTKB Ferris Sweep 是 34 键矮轴分体键盘，支持 USB、蓝牙和 ZMK Stu
 
 具体文件名可能带板型或构建后缀。请从 Ferris Sweep 仓库选取固件，再按[刷写指南](../../firmware/how-to-flash-a-firmware/)操作。
 
-双击复位键可进入烧录模式。如果按键不可用，也可使用键位中的 `Boot` 绑定，或短接 `RST` 与 `GND` 两次；拆开键盘前请先看刷写指南。
+当前固件能进入 DFU 时，可在 App 中通过蓝牙升级。使用 USB 刷写时，双击 Reset 或按下配置好的 `Boot` 键，打开启动盘。
 
 只改按键时通常更新左半即可；修改共享配置或分体行为时，可能需要更新两半。只有需要清除配对等已保存设置时才使用 reset 固件。
 

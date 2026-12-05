@@ -2,7 +2,7 @@
 title: "如何更新键位映射"
 ---
 
-有三种方法可以更新NXTKB键盘的键位映射。我们推荐**方法1**（fork并修改仓库）用于永久性更改，**方法2**（ZMK Studio）用于无需重新刷写固件的快速调整。
+用 [NXTKB Android App](/zh/app/) 或 ZMK Studio 可以直接修改键位。需要长期维护源码键位或调整固件功能时，可以 fork 配置仓库。
 
 ## 方法1: Fork并修改配置仓库（推荐用于永久性更改）
 
@@ -18,17 +18,13 @@ title: "如何更新键位映射"
 
 > **注意**: 此方法在修改后需要重新刷写固件，但提供了对配置的完全控制，非常适合永久性的键位映射更改。有关刷写固件的详细说明，请参阅[如何刷写固件](../../../firmware/how-to-flash-a-firmware/)。
 
-## 方法2: ZMK Studio（推荐用于快速调整）
+## 方法 2 · 使用 NXTKB App 或 ZMK Studio 直接改键
 
-ZMK Studio允许您修改键位映射并直接存储在键盘上，无需重新刷写固件。
+在 Android 上打开 [NXTKB App](/zh/app/)，通过蓝牙连接键盘，并在键盘上解锁 Studio。打开**键位**页，修改后点**保存**写入键盘。点**撤销**可回到上次保存的布局。
 
-**步骤：**
-1. 访问 <a href="https://zmk.studio/" target="_blank" rel="noopener noreferrer">ZMK Studio</a>
-2. 通过蓝牙连接您的键盘
-3. 进行所需的键位映射修改
-4. 直接将更改保存到键盘的存储中
+App v0.9.0 配合兼容固件，可新增空白层、恢复已移除的层以及调整层顺序。如果按键仍指向已移除的层，App 会标出该引用，方便清除引用或重新绑定。
 
-> **注意**: 此方法不需要重新刷写固件，非常适合快速调整、测试和临时配置。
+使用浏览器改键时，打开 <a href="https://zmk.studio/" target="_blank" rel="noopener noreferrer">ZMK Studio</a>，连接键盘并解锁 Studio，修改后在编辑器中保存。
 
 ## 方法3: 键盘编辑器与Fork仓库（替代方法）
 

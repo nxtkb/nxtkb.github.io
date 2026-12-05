@@ -47,15 +47,15 @@ const features = [
   {
     image: 'encoder',
     title: isZh ? '键位与旋钮' : 'Keymaps and encoders',
-    body: isZh ? '通过蓝牙读取、编辑和保存键位。支持 NXTKB 旋钮扩展的固件还可按层设置旋转动作。'
-      : 'Read, edit, and save key bindings over Bluetooth. Firmware with the NXTKB encoder extension also supports per-layer rotation bindings.',
+    body: isZh ? '通过蓝牙编辑键位。兼容固件支持新增空白层、恢复已移除的层和按层设置旋钮动作。'
+      : 'Edit keymaps over Bluetooth. Compatible firmware supports adding blank layers, restoring removed layers, and editing encoder bindings per layer.',
     alt: isZh ? '左侧旋钮的按压与顺、逆时针旋转动作设置' : 'Press, clockwise, and counterclockwise bindings for the left encoder',
   },
   {
     image: 'hardware',
     title: isZh ? '设备状态' : 'Device status',
-    body: isZh ? '查看左右手电量和 Studio 解锁状态。在支持硬件发现的固件上，可查看旋钮和触控板的连接状态。'
-      : 'Check battery levels for both halves and the Studio lock state. With compatible firmware, see the connection status of encoders and the trackpad.',
+    body: isZh ? '查看键盘当前的 USB 或蓝牙输出、两半电量和 Studio 解锁状态。在兼容固件上可自动更新右半硬件状态。'
+      : 'See the keyboard’s active USB or Bluetooth output, both battery levels, and the Studio lock state. Compatible firmware updates right-half hardware status automatically.',
     alt: isZh ? 'Sweep Pro 的左右手电量与硬件详情中的旋钮、触控板状态'
       : 'Sweep Pro battery levels and hardware details for the encoders and trackpad',
   },
@@ -162,10 +162,11 @@ const devices = [
           <li><a href={`${base}/docs/setup/${device.guide}/`}>{device.name}</a><span>{device.features}</span></li>
         ))}
       </ul>
+      <p>{isZh ? '从 App v0.9.0 起，Ferris Sweep v1.1.0 支持设置全局光标和滚动速度，并可分别覆盖 USB 和各蓝牙档位。Sweep Pro v1.4.0 支持调节当前输出的速度。' : 'With App v0.9.0 or later, Ferris Sweep v1.1.0 supports default pointer and scroll speeds with USB and Bluetooth profile overrides. Sweep Pro v1.4.0 supports adjusting speeds for the active output.'}</p>
       <p>{isZh ? '可用功能取决于键盘已安装的固件和硬件。蓝牙改键要求固件启用 ZMK Studio，写入前需在键盘上解锁。' : 'Available features depend on your keyboard hardware and its installed firmware. Bluetooth editing requires ZMK Studio, and writes require unlocking Studio on the keyboard.'}</p>
       <details class="firmware-help">
         <summary>{isZh ? '蓝牙固件升级步骤' : 'Bluetooth firmware update steps'}</summary>
-        <p>{isZh ? '蓝牙升级要求当前固件能进入兼容的蓝牙 DFU。没有入口时，请先用对应型号的 USB 固件升级。分别核对左右半和硬件组合。' : 'Bluetooth firmware updates require the installed firmware to enter compatible Bluetooth DFU. If it cannot, first update your keyboard with its matching USB firmware. Check the model and hardware for each half.'} <a href={`${base}/docs/firmware/how-to-flash-a-firmware/`}>{isZh ? 'USB 刷写指南' : 'USB flashing guide'}</a></p>
+        <p>{isZh ? '蓝牙升级要求当前固件能进入兼容的蓝牙 DFU。没有入口时，请先用对应型号的 USB 固件升级。分别核对左右半和硬件组合。' : 'Bluetooth firmware updates require the installed firmware to enter compatible Bluetooth DFU. If it cannot, first update your keyboard with its matching USB firmware. Check the model and hardware for each half.'} <a href={`${base}/docs/firmware/how-to-flash-a-firmware/`}>{isZh ? '蓝牙与 USB 刷写指南' : 'Bluetooth and USB flashing guide'}</a></p>
         <ol>
           <li>{isZh ? '在「固件」页选官方版本，或点「选择 UF2 文件」打开可信来源的文件。核对型号、左右半和屏幕或触控板配置。' : 'On the Firmware page, select an official release or use Choose a UF2 file to open a file from a trusted source. Verify the model, half, and display or trackpad configuration.'}</li>
           <li>{isZh ? '保持目标半边通电，建议接 USB。App 提示后，按住左半 Q、W、E，或右半 I、O、P 的出厂位置约三秒。一次只让目标半边进入 DFU。' : 'Keep the target half powered, preferably by USB. When prompted, hold the factory Q, W, and E positions on the left half, or I, O, and P on the right, for about three seconds. Put only the target half into DFU.'}</li>
