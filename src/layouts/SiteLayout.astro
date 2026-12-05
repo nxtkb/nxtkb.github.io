@@ -47,7 +47,10 @@ const langLabel = isZh ? 'English' : '简体中文';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicons/favicon.svg" />
+    <link rel="icon" href="/favicons/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicons/site.webmanifest" />
     <script is:inline set:html={sitePreferences}></script>
     <title>{title}</title>
   </head>

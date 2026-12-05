@@ -24,9 +24,12 @@ export default defineConfig({
           tag: 'script',
           content: sitePreferences,
         },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/favicons/apple-touch-icon.png' } },
+        { tag: 'link', attrs: { rel: 'manifest', href: '/favicons/site.webmanifest' } },
       ],
       logo: {
-        src: './public/icons/logo.svg',
+        light: './public/icons/logo.svg',
+        dark: './public/icons/logo-dark.svg',
         alt: 'NXTKB',
       },
       defaultLocale: 'root',
