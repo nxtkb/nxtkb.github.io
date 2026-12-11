@@ -4,12 +4,6 @@ import AppScreenshotViewer from './AppScreenshotViewer.astro';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 
 interface Props { lang?: 'en' | 'zh' }
-type AppPlatform = { name: string } & ({
-  status: 'available';
-  requirements: string;
-  channels: { label: string; href: string }[];
-  installation: string[];
-} | { status: 'unavailable' });
 
 const { lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
@@ -17,10 +11,10 @@ const base = isZh ? '/zh' : '';
 const screenshotBase = `/app/screenshots/${lang}`;
 const heroScreenshot = isZh ? '/app/screenshots/keymap.jpg' : `${screenshotBase}/hero.webp`;
 const viewScreenshot = isZh ? '查看大图' : 'View screenshot';
-const platforms: AppPlatform[] = [
+const platforms = [
   {
+    id: 'download-android',
     name: 'Android',
-    status: 'available',
     requirements: isZh ? 'Android 8.0 或更新版本。无需账号。' : 'Android 8.0 or later. No account required.',
     channels: [{
       label: isZh ? '从 GitHub 下载 APK' : 'Get the APK on GitHub',
@@ -36,13 +30,24 @@ const platforms: AppPlatform[] = [
       'Install future official APKs over your existing installation. If you are moving from a test build, keep any themes and backups you need first.',
     ],
   },
-  { name: isZh ? 'iPhone 和 iPad' : 'iPhone and iPad', status: 'unavailable' },
+  {
+    id: 'download-desktop',
+    name: isZh ? '桌面版（预览）' : 'Desktop (Preview)',
+    requirements: isZh ? 'Windows x64、macOS（Apple Silicon 或 Intel）、Linux x64（.deb）。'
+      : 'Windows x64, macOS (Apple Silicon or Intel), and Linux x64 (.deb).',
+    channels: [{
+      label: isZh ? '打开桌面预发布页' : 'Get the desktop preview',
+      href: 'https://github.com/nxtkb/nxtkb-desktop-releases/releases/tag/desktop-v0.1.0-preview.1',
+    }],
+    installation: isZh ? [
+      '在预发布页的 Assets（附件）中选择适合系统的安装包。用同页的 SHA256SUMS.txt 校验文件。',
+      'Windows 和 Linux 暂未做真机测试。Windows 安装包未签名，macOS 应用未经 Apple 公证。',
+    ] : [
+      'Choose the installer for your system under Assets. Use SHA256SUMS.txt on the same page to verify it.',
+      'Windows and Linux have not been tested on physical machines. The Windows installer is unsigned and the macOS app has not been notarized.',
+    ],
+  },
 ];
-const availablePlatforms = platforms.filter(platform => platform.status === 'available');
-const unavailablePlatforms = platforms.filter(platform => platform.status === 'unavailable');
-const separator = isZh ? '、' : ', ';
-const availableNames = availablePlatforms.map(({ name }) => name).join(separator);
-const unavailableNames = unavailablePlatforms.map(({ name }) => name).join(separator);
 const features = [
   {
     image: 'encoder',
@@ -103,10 +108,10 @@ const devices = [
         <h1>NXTKB App</h1>
         <p class="lead">{isZh ? '通过蓝牙给键盘改键、查看设备状态、预览墨水屏主题和更新固件。' : 'Edit keymaps, check connected hardware, preview e-ink themes, and update firmware over Bluetooth.'}</p>
         <div class="actions">
-          <a class="button primary" href="#download">{isZh ? '下载 App' : 'Download the app'}</a>
-          <a class="button outline" href="#compatibility">{isZh ? '支持的键盘' : 'Supported keyboards'}</a>
+          <a class="button primary" href="#download-android">{isZh ? '下载 Android 版' : 'Download for Android'}</a>
+          <a class="button outline" href="#download-desktop">{isZh ? '下载桌面预览版' : 'Download desktop preview'}</a>
         </div>
-        <p class="availability">{isZh ? `目前支持 ${availableNames}` : `Available on ${availableNames}`}</p>
+        <a href="#compatibility">{isZh ? 'Android 版支持的键盘' : 'Supported keyboards on Android'}</a>
       </div>
       <figure class="app-screen">
         <a class="screenshot-link" href={heroScreenshot} data-full-src={`${screenshotBase}/full/hero.webp`}>
@@ -118,8 +123,8 @@ const devices = [
     <section id="download" aria-labelledby="download-heading">
       <h2 id="download-heading">{isZh ? '下载与安装' : 'Download and install'}</h2>
       <div class="platforms">
-        {availablePlatforms.map(platform => (
-          <section class="platform" aria-label={platform.name}>
+        {platforms.map(platform => (
+          <section class="platform" id={platform.id} aria-label={platform.name}>
             <div class="platform-header">
               <div>
                 <h3>{platform.name}</h3>
@@ -138,10 +143,9 @@ const devices = [
           </section>
         ))}
       </div>
-      {unavailableNames && <p class="availability platform-note">{isZh ? `当前暂无 ${unavailableNames} 版。` : `Currently unavailable for ${unavailableNames}.`}</p>}
     </section>
     <section aria-labelledby="features-heading">
-      <h2 id="features-heading">{isZh ? '主要功能' : 'What you can do'}</h2>
+      <h2 id="features-heading">{isZh ? 'Android 版功能' : 'What you can do on Android'}</h2>
       <div class="feature-grid">
         {features.map(({ image, title, body, alt }) => (
           <div class="feature-card">
@@ -191,18 +195,16 @@ const devices = [
   .app-screen img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 1.1rem; box-shadow: 0 18px 44px rgba(28, 24, 18, .12); }
   h1 { font-size: clamp(2.85rem, 7vw, 5rem); line-height: 1.05; margin: 0 0 1.25rem; }
   .lead { max-width: 34rem; font-size: 1.15rem; color: var(--muted); }
-  .availability { color: var(--muted); margin-bottom: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem; }
   h2 { font-size: clamp(1.55rem, 3vw, 2rem); margin: 0 0 1rem; }
   h3 { font-size: 1.15rem; margin: 0; }
   p, li { line-height: 1.65; }
   .app-page > section { margin-top: clamp(2.75rem, 6vw, 4.5rem); scroll-margin-top: 5rem; }
   .platforms { display: grid; gap: 1rem; }
-  .platform { padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: 1.2rem; background: var(--panel); }
+  .platform { padding: clamp(1rem, 3vw, 1.6rem); scroll-margin-top: 5rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--panel); }
   .platform-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
   .platform-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
   .platform p, .feature-grid p { color: var(--muted); margin: .35rem 0 0; }
-  .platform-note { margin-top: .95rem; }
   .platform details { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
   summary { cursor: pointer; font-weight: 650; }
   details ol { margin-block: .75rem 0; padding-inline-start: 1.5rem; }
