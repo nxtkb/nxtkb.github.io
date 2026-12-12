@@ -19,15 +19,20 @@ const platforms = [
     channels: [{
       label: isZh ? '从 GitHub 下载 APK' : 'Get the APK on GitHub',
       href: 'https://github.com/nxtkb/nxtkb-app-releases/releases/latest',
+    }, {
+      label: isZh ? 'Gitee 备用下载' : 'Gitee mirror',
+      href: 'https://gitee.com/ky13/nxtkb-app-releases/releases',
     }],
     installation: isZh ? [
-      '在 GitHub 最新稳定版的 Assets（附件）中下载 .apk 文件。同页的 SHA256SUMS.txt 可用于校验文件。',
+      '在 GitHub 或 Gitee 选择最新稳定版，从附件下载 .apk 文件。同页的 SHA256SUMS.txt 可用于校验文件。',
       '在手机上打开 APK。如果系统提示，请允许当前浏览器或文件管理器安装应用。',
-      '后续可用同签名的正式 APK 覆盖更新。若从试用版切换，请先保留所需的主题和备份。',
+      '从 v0.9.2 起，在 NXTKB 的「设置」页找到「关于」，点「检查 App 更新」。发现新版后，点「下载更新」，校验完成后点「安装更新」，再按 Android 提示完成安装。',
+      '也可用同签名的正式 APK 覆盖更新。若从试用版切换，请先保留所需的主题和备份。',
     ] : [
-      'Download the .apk file under Assets on GitHub’s latest stable release. Use SHA256SUMS.txt on the same page to verify it.',
+      'Choose the latest stable release on GitHub or Gitee and download the .apk file from its assets. Use SHA256SUMS.txt on the same page to verify it.',
       'Open the APK on your phone. If Android prompts you, allow installation from the browser or file manager you used.',
-      'Install future official APKs over your existing installation. If you are moving from a test build, keep any themes and backups you need first.',
+      'Starting with v0.9.2, open Settings in NXTKB and find Check for app updates under About. If a new version is available, tap Download update. After verification, tap Install update and follow the Android prompts.',
+      'You can also install an official APK with the same signing certificate over your existing installation. If you are moving from a test build, keep any themes and backups you need first.',
     ],
   },
   {
