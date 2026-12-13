@@ -1,0 +1,118 @@
+---
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const label = zh ? '观看产品短片' : 'Watch the film';
+const title = zh ? 'Ferris Sweep Pro 产品短片' : 'Ferris Sweep Pro product film';
+const youtubeId = zh ? 'GOm7a_iL3PI' : 'qPWgMI46Fgg';
+const bvid = 'BV1C7C2zbEbt';
+const part = zh ? 1 : 2;
+const youtube = {
+  name: 'YouTube',
+  url: `https://www.youtube.com/watch?v=${youtubeId}`,
+  embed: `https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&playsinline=1&rel=0`,
+};
+const bilibili = {
+  name: zh ? '哔哩哔哩' : 'Bilibili',
+  url: `https://www.bilibili.com/video/${bvid}/?p=${part}`,
+  embed: `https://player.bilibili.com/player.html?bvid=${bvid}&p=${part}&autoplay=1&danmaku=0`,
+};
+const sources = zh ? [bilibili, youtube] : [youtube, bilibili];
+---
+<div class="film">
+  <a class="watch" href={sources[0].url} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="product-film">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5" />
+      <path d="M10 7.6 16.5 12 10 16.4Z" fill="currentColor" />
+    </svg>
+    {label}
+  </a>
+  <dialog id="product-film" aria-label={title}>
+    <form method="dialog">
+      <div role="group" aria-label={zh ? '播放源' : 'Video source'}>
+        {sources.map((source, index) => (
+          <button type="button" aria-pressed={index === 0} data-embed={source.embed} data-url={source.url}>
+            {source.name}
+          </button>
+        ))}
+      </div>
+      <a class="external" aria-label={zh ? '站外播放' : 'Open video'} href={sources[0].url} target="_blank" rel="noopener noreferrer">
+        <span>{zh ? '站外播放' : 'Open video'}</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M13 4h7v7m0-7L10 14m-1-9H4v15h15v-5" />
+        </svg>
+      </a>
+      <button type="submit" aria-label={zh ? '关闭视频' : 'Close video'} autofocus>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+      </button>
+    </form>
+    <div class="stage"></div>
+  </dialog>
+</div>
+
+<script>
+  const film = document.querySelector<HTMLDialogElement>('#product-film');
+  const trigger = document.querySelector<HTMLAnchorElement>('[aria-controls="product-film"]');
+  if (film && trigger && typeof film.showModal === 'function') {
+    const stage = film.querySelector('.stage')!;
+    const sources = film.querySelectorAll<HTMLButtonElement>('[data-embed]');
+    const external = film.querySelector<HTMLAnchorElement>('.external')!;
+    const play = (source: HTMLButtonElement) => {
+      const frame = document.createElement('iframe');
+      frame.title = film.getAttribute('aria-label') + ' · ' + source.innerText;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = source.dataset.embed!;
+      stage.replaceChildren(frame);
+      external.href = source.dataset.url!;
+      sources.forEach((button) => button.setAttribute('aria-pressed', String(button === source)));
+    };
+    sources.forEach((button) => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') play(button);
+    }));
+    trigger.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.showModal();
+      play(film.querySelector<HTMLButtonElement>('[aria-pressed="true"]')!);
+    });
+    film.addEventListener('click', (event) => {
+      if (event.target === film) film.close();
+    });
+    film.addEventListener('close', () => {
+      stage.replaceChildren();
+      trigger.focus({ preventScroll: true });
+    });
+  }
+</script>
+
+<style>
+  .film { margin-top: .65rem; }
+  .watch { display: inline-flex; align-items: center; min-height: 44px; gap: .55rem; color: #daedcb; font-size: .95rem; font-weight: 580; text-decoration: none; }
+  .watch:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
+  .watch:focus-visible, form :focus-visible { outline: 2px solid #daedcb; outline-offset: 3px; }
+  dialog { container-type: inline-size; width: min(94vw, 76rem, calc((95dvh - 3.5rem) * 16 / 9)); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 1rem; background: #0a1311; color: white; box-shadow: 0 20px 70px #0006; }
+  dialog::backdrop { background: rgb(2 9 8 / 84%); }
+  form { display: flex; align-items: center; gap: .4rem; min-height: 3.5rem; padding: 0 .4rem 0 .65rem; font-size: clamp(.78rem, 2vw, .9rem); font-weight: 600; }
+  [role="group"] { display: flex; padding: 3px; border-radius: 2rem; background: #ffffff14; }
+  button { display: grid; place-items: center; border: none; border-radius: 2rem; background: transparent; font: inherit; color: inherit; cursor: pointer; }
+  button[type="submit"] { width: 44px; height: 44px; }
+  button[type="button"] { min-height: 36px; padding: 0 clamp(.55rem, 2vw, 1.1rem); }
+  button:hover { background: #ffffff24; }
+  button[aria-pressed="true"] { color: #0a1311; background: #daedcb; }
+  .external { display: inline-flex; align-items: center; justify-content: center; gap: .3rem; min-height: 44px; min-width: 36px; margin-left: auto; color: #daedcb; text-decoration: none; }
+  .external:hover { text-decoration: underline; }
+  @container (max-width: 420px) {
+    .external span { display: none; }
+    form { padding: 0 .25rem; gap: 0; }
+    button[type="button"] { min-width: 0; padding: 0 .5rem; font-size: .8rem; }
+  }
+  @container (max-width: 265px) {
+    form { flex-wrap: wrap; }
+    [role="group"] { width: 100%; justify-content: space-around; }
+  }
+  .stage { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .stage :global(iframe) { display: block; width: 100%; height: 100%; border: none; }
+  :global(html:has(#product-film[open])) { overflow: hidden; }
+</style>
