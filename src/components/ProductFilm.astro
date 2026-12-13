@@ -1,11 +1,14 @@
 ---
-interface Props { lang: 'en' | 'zh' }
-const { lang } = Astro.props;
+const films = {
+  sweep: { name: 'Ferris Sweep', zh: '23U0AIWHeEw', en: '9X1I0JJO7gQ', bvid: 'BV1m3CUz3EtU' },
+  pro: { name: 'Ferris Sweep Pro', zh: 'GOm7a_iL3PI', en: 'qPWgMI46Fgg', bvid: 'BV1C7C2zbEbt' },
+};
+interface Props { lang: 'en' | 'zh'; model: keyof typeof films }
+const { lang, model } = Astro.props;
 const zh = lang === 'zh';
 const label = zh ? '观看产品短片' : 'Watch the film';
-const title = zh ? 'Ferris Sweep Pro 产品短片' : 'Ferris Sweep Pro product film';
-const youtubeId = zh ? 'GOm7a_iL3PI' : 'qPWgMI46Fgg';
-const bvid = 'BV1C7C2zbEbt';
+const { name, bvid, [lang]: youtubeId } = films[model];
+const title = name + (zh ? ' 产品短片' : ' product film');
 const part = zh ? 1 : 2;
 const youtube = {
   name: 'YouTube',

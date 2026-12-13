@@ -5,7 +5,7 @@ import ProductLayout from '../layouts/ProductLayout.astro';
 import ProductImage from './ProductImage.astro';
 import ProductVisual from './ProductVisual.astro';
 import SweepProConfigurator from './SweepProConfigurator.astro';
-import SweepProFilm from './SweepProFilm.astro';
+import ProductFilm from './ProductFilm.astro';
 import SweepProTrackpad from './SweepProTrackpad.astro';
 import { sweepProConfiguration } from '../utils/sweep-pro-config.mjs';
 import { sweepProPreview } from '../utils/keyboard-customization';
@@ -80,7 +80,7 @@ const colors = [ ['white', isZh ? '白色' : 'White'], ['black', isZh ? '黑色'
           <a class="product-button" href="#choose">{t.buy}</a>
           <span class="sweep-pro-price">{startingPriceLabel}</span>
         </div>
-        <SweepProFilm lang={lang} />
+        <ProductFilm lang={lang} model="pro" />
       </div>
     </div>
     <figure class="sweep-pro-hero-art">

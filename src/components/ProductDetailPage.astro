@@ -1,4 +1,5 @@
 ---
+import ProductFilm from './ProductFilm.astro';
 import ProductLayout from '../layouts/ProductLayout.astro';
 import ProductVisual from './ProductVisual.astro';
 import ProductImage from './ProductImage.astro';
@@ -22,6 +23,7 @@ const purchaseHref = configurator ? '#choose' : buyHref;
   <section class="product-hero" id="overview"><div class="product-wrap">
     <h1>{t.headline}</h1><p class="product-intro">{t.intro}</p><p class="product-price">{t.price}</p>
     <div class="product-actions"><a class="product-button" href={purchaseHref} {...externalLinkAttrs(purchaseHref)}>{configurator ? (isZh ? '定制你的 Sweep' : 'Customize your Sweep') : (isZh ? '淘宝选购' : 'Buy on Taobao')}</a><a class="product-link" href={docsPath ? `${base}${docsPath}` : '#details'}>{isZh ? (docsPath ? '使用文档' : '了解细节') : (docsPath ? 'Read the docs' : 'Explore the details')}</a>{configurator === 'sweep' && <a class="product-link" href={`${base}/app/`}>Android App</a>}</div>
+    {configurator === 'sweep' && <ProductFilm lang={lang} model={configurator} />}
   </div><div class="product-hero-stage"><div class="product-wrap"><ProductVisual {...photo} eager /></div></div>
     {photoNote && <p class="product-note">{photoNote}</p>}
   </section>
