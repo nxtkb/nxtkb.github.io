@@ -32,5 +32,5 @@ export function customizationGroups(model: KeyboardModel, lang: 'en' | 'zh'): Cu
 export function sweepProPreview(hardware: string, color: string, keycaps: string) {
   const caseColor = sweepProCaseColors.find(([value]) => value === color)?.[0] ?? 'white';
   const keycapColor = keycaps === 'black' ? 'black' : 'white';
-  return `/products/ferris-sweep-pro/configurator/${hardware}-${caseColor}-${keycapColor}.webp`;
+  return `/products/ferris-sweep-pro/configurator/${hardware}-${caseColor}-${keycapColor}.webp?v=20261213`;
 }

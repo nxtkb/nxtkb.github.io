@@ -101,25 +101,16 @@ const copy = isZh ? {
   ]
 };
 const photo = {
-  "src": "/products/magnetic-stand/stand-2.png",
-  "alt": isZh ? '磁吸支架与键盘搭配展示' : 'Magnetic stand shown with a keyboard'
+  src: '/products/magnetic-stand/stand-mounted.jpg',
+  alt: isZh ? '磁吸支架将半边键盘固定在桌沿' : 'A magnetic stand holding one keyboard half at the edge of a desk',
 };
 const secondaryPhoto = {
-  "src": "/products/magnetic-stand/stand-2.png",
-  "alt": isZh ? '磁吸支架与键盘搭配展示' : 'Magnetic stand shown with a keyboard'
+  src: '/products/magnetic-stand/stand-single.jpg',
+  alt: isZh ? '包胶磁吸盘、双球头关节和弹簧桌夹的结构示意图' : 'Rendering of the rubber-covered magnetic disc, double ball joint and spring clamp',
 };
 ---
 <ProductDetailPage lang={lang} copy={copy} buyHref="https://item.taobao.com/item.htm?id=964509272744"
-  photo={{...photo, crop: [
-  0,
-  260,
-  2000,
-  1240
-]}}
-  secondaryPhoto={{...secondaryPhoto, crop: [
-  0,
-  260,
-  1550,
-  1240
-]}}
+  photoNote={isZh ? '安装示意图，支架细节以实物为准。键盘另售。' : 'Illustration of the mounting position. Stand details may vary. Keyboard sold separately.'}
+  photo={{ ...photo, crop: [0, 0, 1600, 1200] }}
+  secondaryPhoto={{ ...secondaryPhoto, crop: [0, 0, 1600, 1200] }}
 />

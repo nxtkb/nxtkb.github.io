@@ -1,4 +1,5 @@
 ---
+import ProductImage from '../../../components/ProductImage.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 ---
 
@@ -7,7 +8,8 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
   description="Ferris Sweep 与 Sweep Pro 的 Codex Micro 兼容功能完整指南：连接 ChatGPT、切换六个对话、使用命令按键，以及 USB、蓝牙和多设备使用方法。"
   lang="zh"
 >
-  <section class="hero article-hero" style="--hero-image: url('/products/ferris-sweep-pro/display.png')">
+  <section class="hero article-hero">
+    <ProductImage src="/products/ferris-sweep-pro/studio-eink.jpg" variant="hero" alt="" />
     <div class="hero-content">
       <p class="eyebrow">Ferris Sweep × ChatGPT</p>
       <h1>把 ChatGPT 对话放到键盘上</h1>

@@ -101,26 +101,16 @@ const copy = isZh ? {
   ]
 };
 const photo = {
-  "src": "/products/low-profile-keycaps/white.png",
-  "alt": isZh ? 'NXTKB 矮轴键帽装在键盘上的效果' : 'NXTKB low-profile keycaps shown on a keyboard'
+  src: '/products/low-profile-keycaps/studio-white.jpg',
+  alt: isZh ? 'Sweep Pro 白色键帽的彩色分层印字与侧刻' : 'White Sweep Pro keycaps with color-coded layers and side legends',
 };
 const secondaryPhoto = {
-  "src": "/products/low-profile-keycaps/black.png",
-  "alt": isZh ? 'NXTKB 矮轴键帽装在键盘上的效果' : 'NXTKB low-profile keycaps shown on a keyboard'
+  src: '/products/low-profile-keycaps/studio-black.jpg',
+  alt: isZh ? '黑色 PBT 键帽的磨砂表面与侧刻修饰键' : 'Matte black PBT keycaps with modifiers on their front faces',
 };
 ---
 <ProductDetailPage lang={lang} copy={copy} buyHref="https://item.taobao.com/item.htm?id=1028293273125"
-  photo={{...photo, crop: [
-  0,
-  500,
-  2000,
-  1500
-]}}
-  secondaryPhoto={{...secondaryPhoto, crop: [
-  0,
-  500,
-  2000,
-  1500
-]}}
+  photo={{ ...photo, crop: [0, 0, 1440, 1080] }}
+  secondaryPhoto={{ ...secondaryPhoto, crop: [0, 0, 1440, 1080] }}
   legendImage="/products/low-profile-keycaps/keymap.png"
 />

@@ -11,9 +11,9 @@ interface Copy {
 interface Photo { src: string; crop: [number, number, number, number]; alt: string }
 interface Props {
   lang: 'en' | 'zh'; copy: Copy; buyHref: string; photo: Photo;
-  secondaryPhoto?: Photo; docsPath?: string; keymapPath?: string; legendImage?: string; configurator?: 'sweep';
+  photoNote?: string; secondaryPhoto?: Photo; docsPath?: string; keymapPath?: string; legendImage?: string; configurator?: 'sweep';
 }
-const { lang, copy: t, buyHref, photo, secondaryPhoto = photo, docsPath, keymapPath, legendImage, configurator } = Astro.props;
+const { lang, copy: t, buyHref, photo, photoNote, secondaryPhoto = photo, docsPath, keymapPath, legendImage, configurator } = Astro.props;
 const isZh = lang === 'zh';
 const base = isZh ? '/zh' : '';
 const purchaseHref = configurator ? '#choose' : buyHref;
@@ -22,7 +22,9 @@ const purchaseHref = configurator ? '#choose' : buyHref;
   <section class="product-hero" id="overview"><div class="product-wrap">
     <h1>{t.headline}</h1><p class="product-intro">{t.intro}</p><p class="product-price">{t.price}</p>
     <div class="product-actions"><a class="product-button" href={purchaseHref} {...externalLinkAttrs(purchaseHref)}>{configurator ? (isZh ? '定制你的 Sweep' : 'Customize your Sweep') : (isZh ? '淘宝选购' : 'Buy on Taobao')}</a><a class="product-link" href={docsPath ? `${base}${docsPath}` : '#details'}>{isZh ? (docsPath ? '使用文档' : '了解细节') : (docsPath ? 'Read the docs' : 'Explore the details')}</a>{configurator === 'sweep' && <a class="product-link" href={`${base}/app/`}>Android App</a>}</div>
-  </div><div class="product-hero-stage"><div class="product-wrap"><ProductVisual {...photo} eager /></div></div></section>
+  </div><div class="product-hero-stage"><div class="product-wrap"><ProductVisual {...photo} eager /></div></div>
+    {photoNote && <p class="product-note">{photoNote}</p>}
+  </section>
   <div class="product-wrap product-facts">{t.facts.map(([value, label]) => <div><strong>{value}</strong><span>{label}</span></div>)}</div>
   <section class="product-section" id="details"><div class="product-wrap product-story">
     <div><h2>{t.detailTitle}</h2><p>{t.detailLead}</p><dl class="product-details-list">{t.details.map(([label, copy]) => <div><dt>{label}</dt><dd>{copy}</dd></div>)}</dl></div>

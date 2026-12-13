@@ -8,6 +8,7 @@ import SweepProConfigurator from './SweepProConfigurator.astro';
 import SweepProFilm from './SweepProFilm.astro';
 import SweepProTrackpad from './SweepProTrackpad.astro';
 import { sweepProConfiguration } from '../utils/sweep-pro-config.mjs';
+import { sweepProPreview } from '../utils/keyboard-customization';
 import { externalLinkAttrs } from '../utils/external-links.mjs';
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
@@ -66,7 +67,7 @@ const t = isZh ? {
   resources: [['Getting started', 'Connection, layers, live editing, and firmware updates.', 'Read the guide', `${base}/docs/setup/ferris-sweep-pro/`], ['Open-source firmware', 'Explore the configuration and make your layout your own.', 'View on GitHub', 'https://github.com/nxtkb/Sweep-Pro']],
   contactTitle: 'Product and setup questions', contactCopy: 'WeChat: nxtkb888 · Discord: @lilin0522',
 };
-const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Black'], ['57', isZh ? '绿色' : 'Green'], ['58', isZh ? '蓝色' : 'Blue'], ['59', isZh ? '红色' : 'Red'], ['60', isZh ? '橙色' : 'Orange'] ];
+const colors = [ ['white', isZh ? '白色' : 'White'], ['black', isZh ? '黑色' : 'Black'], ['green', isZh ? '绿色' : 'Green'], ['blue', isZh ? '蓝色' : 'Blue'], ['red', isZh ? '红色' : 'Red'], ['orange', isZh ? '橙色' : 'Orange'] ];
 ---
 <ProductLayout title="Ferris Sweep Pro | NXTKB" description={t.description} lang={lang} product={{ name: 'Ferris Sweep Pro', buyHref: '#choose', price: startingPriceLabel }}>
   <section class="sweep-pro-hero" id="overview" aria-labelledby="sweep-pro-title">
@@ -84,7 +85,7 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
     </div>
     <figure class="sweep-pro-hero-art">
       <Image src={deskScene} alt={t.heroAlt} widths={[640, 960, 1440, 1920, 2560, 2880]}
-        sizes="(max-width: 900px) 100vw, (max-width: 1000px) 73vw, 76vw" format="webp" quality={88} loading="eager" fetchpriority="high" decoding="async" />
+        sizes="(max-width: 1000px) 100vw, 68vw" format="webp" quality={88} loading="eager" fetchpriority="high" decoding="async" />
       <figcaption>{t.heroNote}</figcaption>
     </figure>
   </section>
@@ -105,9 +106,10 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
   <section class="product-section"><div class="product-wrap">
     <div class="product-heading"><h2>{t.colorTitle}</h2><p>{t.colorLead}</p></div>
     <div class="product-colors">
-      {colors.map(([image, label]) => (
+      {colors.map(([color, label]) => (
         <figure class="product-color">
-          <ProductVisual src={`${assets}/${image === '67' ? 'studio-black-case-black-keycaps.jpg' : `${image}.png`}`} alt={`${label} Ferris Sweep Pro`} crop={image === '67' ? [0, 0, 1800, 666] : [0, 390, 2000, 740]} />
+          <img src={sweepProPreview('full', color, color === 'black' ? 'black' : 'white')}
+            width="1440" height="533" alt={`${label} Ferris Sweep Pro`} loading="lazy" decoding="async" />
           <figcaption>{label}</figcaption>
         </figure>
       ))}
@@ -125,11 +127,12 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
 </ProductLayout>
 
 <style>
+  .product-color img { display: block; width: 100%; height: auto; }
   .sweep-pro-hero {
     position: relative;
     display: grid;
     isolation: isolate;
-    min-height: clamp(34rem, 51vw, 51rem);
+    min-height: 44vw;
     overflow: hidden;
     background: #14231c;
     color: #faf8ef;
@@ -140,32 +143,32 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
     z-index: 1;
     display: grid;
     align-items: center;
-    padding-block: clamp(3rem, 6vw, 6.5rem);
+    padding-block: clamp(1.75rem, 3vw, 5rem);
     pointer-events: none;
   }
 
-  .sweep-pro-hero-copy { width: min(42%, 33rem); pointer-events: auto; }
+  .sweep-pro-hero-copy { width: min(32vw, 30rem); pointer-events: auto; }
   .sweep-pro-name { margin: 0 0 1.35rem; color: #c5dcc5; font-size: .95rem; font-weight: 650; letter-spacing: .065em; }
 
   .sweep-pro-hero h1 {
     margin: 0;
-    font-size: clamp(2.55rem, 4.35vw, 4.6rem);
+    font-size: clamp(2rem, 3.85vw, 4.6rem);
     font-weight: 640;
     letter-spacing: -.062em;
     line-height: 1.08;
   }
 
   .sweep-pro-hero h1 span { display: block; }
-  .sweep-pro-intro { max-width: 22.5rem; margin: 1.4rem 0 0; color: #d5ddd2; font-size: clamp(.95rem, 1.35vw, 1.125rem); line-height: 1.75; text-wrap: pretty; }
+  .sweep-pro-intro { max-width: 22.5rem; margin: 1.4rem 0 0; color: #d5ddd2; font-size: clamp(.9rem, 1.3vw, 1.125rem); line-height: 1.75; text-wrap: pretty; }
   .sweep-pro-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; margin-top: 1.65rem; }
   .sweep-pro-hero .product-button { background: #daedcb; color: #1c2d20; font-weight: 690; }
   .sweep-pro-hero .product-button:hover { background: #eff8e9; }
   .sweep-pro-hero a:focus-visible { outline-color: #daedcb; }
   .sweep-pro-price { color: #e5ecdf; font-size: .95rem; white-space: nowrap; }
 
-  .sweep-pro-hero-art { position: absolute; inset: 0 0 0 auto; width: 76%; height: 100%; margin: 0; }
+  .sweep-pro-hero-art { position: absolute; inset: 0 0 0 auto; width: 68%; height: 100%; margin: 0; }
   .sweep-pro-hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-  .sweep-pro-hero-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, #14231c, #14231cd4 7%, transparent 27%); content: ''; pointer-events: none; }
+  .sweep-pro-hero-art::after { position: absolute; inset: 0; background: linear-gradient(90deg, #14231c, #14231ce6 7%, transparent 21%); content: ''; pointer-events: none; }
 
   .sweep-pro-hero-art figcaption {
     position: absolute;
@@ -183,14 +186,19 @@ const colors = [ ['56', isZh ? '白色' : 'White'], ['67', isZh ? '黑色' : 'Bl
   .sweep-pro-display { max-width: 1050px; }
   .sweep-pro-display .product-detail-photo img { display: block; }
 
-  @media (max-width: 1000px) {
-    .sweep-pro-hero-copy { width: 42%; }
-    .sweep-pro-intro { max-width: 19rem; }
-    .sweep-pro-hero-art { width: 73%; }
-    .sweep-pro-hero-art::after { background: linear-gradient(90deg, #14231c, #14231cde 10%, transparent 36%); }
+  @media (min-width: 1001px) {
+    .sweep-pro-hero-inner { width: 90%; }
+    .sweep-pro-hero h1 span { text-wrap: balance; }
   }
 
-  @media (max-width: 900px) {
+  @media (min-width: 1001px) and (max-width: 1140px) {
+    .sweep-pro-hero-inner { padding-block: 1.5rem; }
+    .sweep-pro-name { margin-bottom: .85rem; }
+    .sweep-pro-intro { margin-top: .9rem; line-height: 1.5; }
+    .sweep-pro-hero-actions { margin-top: 1rem; }
+  }
+
+  @media (max-width: 1000px) {
     .sweep-pro-hero { min-height: 0; }
     .sweep-pro-hero-inner { padding-block: 2.25rem .85rem; }
     .sweep-pro-hero-copy { width: 100%; }

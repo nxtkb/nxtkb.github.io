@@ -1,4 +1,5 @@
 ---
+import ProductImage from '../../../components/ProductImage.astro';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 ---
 
@@ -7,7 +8,8 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
   description="一篇可以直接照读的视频稿版 Sweep Pro 触控板讲解：为什么做、怎么用，以及它适合哪些日常指针操作。"
   lang="zh"
 >
-  <section class="hero article-hero" style="--hero-image: url('/products/ferris-sweep-pro/trackpad.png')">
+  <section class="hero article-hero">
+    <ProductImage src="/products/ferris-sweep-pro/studio-trackpad.jpg" variant="hero" alt="" />
     <div class="hero-content">
       <p class="eyebrow">Sweep Pro 触控板</p>
       <h1>把鼠标动作留在键盘上</h1>
@@ -21,26 +23,6 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
         大家好，这篇内容我想讲的是 Sweep Pro 上的触控板。它看起来只是键盘右手边多了一块圆形触控区域，但我真正想讲的不是“这里多了一个硬件”，而是它怎么改变打字时使用鼠标的方式。
       </p>
 
-      <div class="video-embed" aria-label="视频发布后将在这里嵌入">
-        <div class="video-placeholder">
-          <strong>视频发布后将嵌入在这里。</strong>
-          <span>发布时替换为 YouTube、Bilibili 或其他平台的 iframe。</span>
-        </div>
-        <!-- Replace this placeholder after publishing the video.
-        <iframe
-          src="VIDEO_EMBED_URL"
-          title="Sweep Pro 触控板讲解"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-        -->
-      </div>
-
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里后续替换为成片视频。正文录制时不要念这一块。</p>
-      </aside>
-
       <p>
         如果你已经在用分体键盘，应该很熟悉这种感受：键盘可以摆得很舒服，但是一旦你要点一个按钮、滚一下页面、拖一下窗口，手还是会离开键盘，去找旁边的鼠标。
       </p>
@@ -50,13 +32,9 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
       </p>
 
       <figure class="article-figure wide">
-        <img src="/products/ferris-sweep-pro/trackpad.png" alt="Ferris Sweep Pro 右手侧 Cirque 圆形触控板。" />
+        <ProductImage src="/products/ferris-sweep-pro/studio-trackpad.jpg" variant="detail" alt="Ferris Sweep Pro 右手侧 Cirque 圆形触控板。" />
         <figcaption>Sweep Pro 使用 40mm Cirque 圆形触控板，适合处理高频、轻量的指针动作。</figcaption>
       </figure>
-
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里建议替换为 Sweep Pro 右手侧触控板特写，或者一段手指从键位自然移动到触控板的短 GIF。</p>
-      </aside>
 
       <h2>基础手势</h2>
       <p>
@@ -66,10 +44,6 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
       <p>
         这里要提前讲清楚：Sweep Pro 的滚动是右边缘手势，不是笔记本电脑上常见的双指滚动。它更像键盘上的一个小型指针设备，右边缘负责滚轮。
       </p>
-
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里建议放一组 5 段短 GIF：移动光标、单击、双击、右下角右键、右边缘垂直滚动。也可以用同一个屏幕录制连续展示。</p>
-      </aside>
 
       <h2>按住 Z，把移动变成滚动</h2>
       <p>
@@ -84,10 +58,6 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
         这个设计很适合写代码和看文档。比如我正在读一篇长文，只要按住 <kbd>Z</kbd>，手指上下滑就能滚动页面。如果我打开一段很长的代码，或者一个横向很宽的表格，按住 <kbd>Z</kbd> 左右滑，就能直接横向滚动。
       </p>
 
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里建议放两个实际例子：一个是长网页垂直滚动，一个是长代码行或表格横向滚动。录制时让键盘和屏幕都出现，观众能看到“按住 Z 后同一块触控板变成滚轮”。</p>
-      </aside>
-
       <h2>右边缘也可以横向滚动</h2>
       <p>
         Sweep Pro 还有一个细节：按住 <kbd>Z</kbd> 后，再使用右边缘滚动手势，固件会把原本的右边缘垂直滚轮转换成横向滚轮。
@@ -97,18 +67,10 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
         也就是说，不按 <kbd>Z</kbd> 的时候，右边缘是垂直滚动；按住 <kbd>Z</kbd> 的时候，同样的右边缘手势就变成横向滚动。这个点听起来很小，但在看长代码、表格、时间线、设计稿的时候很实用。
       </p>
 
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里建议用同一个横向内容做对比：先不按 Z，展示右边缘垂直滚动；再按住 Z，展示右边缘横向滚动。</p>
-      </aside>
-
       <figure class="article-figure wide">
         <img src="/keymaps/ferris-sweep-pro/ferris_sweep_pro_keymap_mouse_layer.svg" alt="Ferris Sweep Pro 鼠标层键位图。" />
         <figcaption>Sweep Pro 鼠标层提供鼠标按键、指针速度和滚动速度调节。</figcaption>
       </figure>
-
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里建议替换或补充为鼠标层键位图的局部高亮，重点标出 Ptr、Scroll、LCLK、RCLK、MCLK。Mode 是给想折腾自定义手势的高级用户用的，不需要作为视频重点。</p>
-      </aside>
 
       <h2>为什么还需要鼠标层和 combo</h2>
       <p>
@@ -122,10 +84,6 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
       <p>
         所以更准确的理解是：触控板不是单独替代所有鼠标操作，而是和鼠标层、combo 一起组成一套指针输入系统。滑动交给触控板，确定性的点击和按住可以交给按键。这样日常使用反而更稳定。
       </p>
-
-      <aside class="production-note">
-        <p><strong>素材占位：</strong>这里建议录一个拖拽或选中文字的例子：一只手在触控板上移动，另一只手用 D+F 或鼠标层 LCLK 按住左键。</p>
-      </aside>
 
       <h2>总结</h2>
       <p>

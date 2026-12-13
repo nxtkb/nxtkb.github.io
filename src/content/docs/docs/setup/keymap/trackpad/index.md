@@ -4,7 +4,7 @@ title: "Use the Trackpad"
 
 Ferris Sweep Pro versions with the Cirque trackpad can handle pointer movement, clicks, scrolling, and basic drag operations without moving your hand to a separate mouse.
 
-![Ferris Sweep Pro trackpad](/products/ferris-sweep-pro/trackpad.png)
+![Ferris Sweep Pro trackpad](/products/ferris-sweep-pro/studio-trackpad.jpg)
 
 ## Basic Gestures
 

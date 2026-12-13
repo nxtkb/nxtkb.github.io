@@ -61,9 +61,9 @@ const guideHref = isZh ? '/zh/blog/sweep-pro-trackpad-guide/' : '/blog/sweep-pro
         sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 57vw, 720px"
         format="webp" quality={91} loading="lazy" decoding="async" />
       <svg class="trackpad-overlay" viewBox="0 0 720 540" aria-hidden="true">
-        <circle class="trackpad-ring" cx="181" cy="150" r="86" />
-        <!-- The key rows in this photo slope 20° clockwise from the user's horizontal. -->
-        <g transform="rotate(20 181 150)">
+        <!-- Project the gesture coordinates onto the tilted disc in the 720 × 540 view. -->
+        <g transform="translate(194 307) scale(1.23 1.043) rotate(-15) translate(-181 -150)">
+          <circle class="trackpad-ring" cx="181" cy="150" r="86" />
           <g class="gesture-move">
             <path d="M181 192V108m-9 10 9-10 9 10" />
             <circle class="trackpad-dot" cx="181" cy="192" r="4" />

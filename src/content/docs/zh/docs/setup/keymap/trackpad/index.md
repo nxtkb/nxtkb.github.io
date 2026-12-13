@@ -4,7 +4,7 @@ title: "使用触控板"
 
 带 Cirque 触控板的 Ferris Sweep Pro 可以在键盘上完成光标移动、点击、滚动和基础拖拽操作，不必频繁把手移到外置鼠标上。
 
-![Ferris Sweep Pro 触控板](/products/ferris-sweep-pro/trackpad.png)
+![Ferris Sweep Pro 触控板](/products/ferris-sweep-pro/studio-trackpad.jpg)
 
 ## 基础手势
 
